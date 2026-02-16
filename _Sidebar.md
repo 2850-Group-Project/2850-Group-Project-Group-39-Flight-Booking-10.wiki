@@ -1,0 +1,29 @@
+# Flight Booking System Wiki
+
+## Meetings
+- [Week 1 – 16 Feb](Meeting-Week-1-16-Feb)
+- [Week 2 – 23 Feb](Meeting-Week-2-23-Feb)
+
+## Sprint Planning
+- [Sprint 1 Plan](Sprint-1-Plan)
+- [Sprint 2 Plan](Sprint-2-Plan)
+
+## Requirements
+- [Personas](Personas)
+- [Job Stories](Job-Stories)
+- [User Stories](User-Stories)
+
+## Design
+- [Wireframes](Wireframes)
+- [UX Testing](UX-Testing)
+
+## System Design
+- [Database Design](Database-Design)
+- [Class Diagrams](Class-Diagrams)
+
+## Testing
+- [Testing Strategy](Testing-Strategy)
+- [Security Considerations](Security)
+
+## Retrospectives
+- [Sprint 1 Retro](Sprint-1-Retrospective)
