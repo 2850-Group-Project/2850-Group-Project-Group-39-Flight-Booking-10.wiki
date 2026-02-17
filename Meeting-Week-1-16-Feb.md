@@ -1,9 +1,9 @@
 # Sprint 1 – Week 1 Meeting
 
-**Date:** 16 February 2026  
-**Time:** 14:00 – 15:30  
-**Location:** Library Study Room  
-**Attendees:** Weiming Chen, Patrick N. Butuza, Ephraim G. Chen, Dmitrijs Ivanovs  
+**Date:** 17 February 2026  
+**Time:** 12:00 - 12:30  
+**Location:** Bragg 2.07  
+**Attendees:** Weiming Chen, Patrick N. Butuza, Ephraim G. Chen  
 **Apologies:** None  
 
 ---
@@ -17,6 +17,7 @@
 - Allocate initial responsibilities
 - Prepare questions for Product Owner meeting
 - Agree on Git workflow and collaboration strategy
+- Create user stories and personas
 
 ---
 
@@ -118,23 +119,9 @@ We agreed on a 4-sprint structure:
 
 ---
 
-## 9. Action Items
+## 9. Next Meeting
 
-| Task | Owner | Deadline | Status |
-|------|-------|----------|--------|
-| Draft personas | A, B | 18 Feb | In Progress |
-| Complete repository structure | C | 17 Feb | In Progress |
-| Draft database schema | D | 20 Feb | Pending |
-| Finalise PO questions | D | 17 Feb | In Progress |
-| Create initial wireframes | A | 21 Feb | Pending |
-
----
-
-## 10. Next Meeting
-
-**Date:** 23 February 2026  
+**Date:** 24 February 2026  
 **Focus:**
-- Review personas
+- Meet product owner
 - Review database design
-- Prepare for Product Owner meeting
-- Confirm Sprint 1 progress
