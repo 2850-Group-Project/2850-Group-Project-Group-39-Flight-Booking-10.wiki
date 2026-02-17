@@ -4,7 +4,6 @@
 **Time:** 12:00 - 12:30  
 **Location:** Bragg 2.07  
 **Attendees:** Weiming Chen, Patrick N. Butuza, Ephraim G. Chen  
-**Apologies:** None  
 
 ---
 
@@ -30,6 +29,7 @@ During this meeting, we created:
 - Enabled Wiki and Projects features
 - Set up initial folder structure
 - Added all team members as collaborators
+- Booked meeting with product owner (24th February 12:00pm in Bragg 2.23)
 
 We agreed on the following structure:
 
