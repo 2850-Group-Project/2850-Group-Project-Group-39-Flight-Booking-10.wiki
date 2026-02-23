@@ -31,9 +31,9 @@
 
 **Description:** Teacher who travels 2 times a year with large classes of children, and so often makes huge bookings at a time. Wants to be able to track the price of all the tickets in one place, as well as make changes to any bookings in case there are changes in availability. Would also prefer to have all the children sat close to one another on the plane for safeguarding purposes. 
 
-**Name:** Sarah Ahmed
-**Age:** 42
-**Occupation:** Teacher
+**Name:** Sarah Ahmed  
+**Age:** 42  
+**Occupation:** Teacher  
 
 ### Goals
 - Book multiple tickets easily
@@ -60,7 +60,7 @@
 
 **Name:** Bingus Montgomery  
 **Age:** 27  
-**Occupation:** Backpacker
+**Occupation:** Backpacker  
 
 ### Goals
 - Fast search results
@@ -107,9 +107,9 @@
 
 **Description:** Fairly new worker at the airport, works on the gates. Regularly needs to search for passenger details (confirming their books/pointing them to the right terminals) and flight details (giving passengers updates) quickly as people are passing through the gates. Is not too fond of technology, and would not prefer to spend any time learning a complex system. He wants a "no faff", easy system to search data.
 
-**Name:** Rubarb Johnson
-**Age:** 29
-**Occupation:** Gate Operator
+**Name:** Rubarb Johnson  
+**Age:** 29  
+**Occupation:** Gate Operator  
 
 ### Goals
 - Quickly access specific flight data
@@ -131,9 +131,9 @@
 
 **Description:** International student traveling between home and university. An anxious flyer who books only online, and constantly checks the flight details leading up the very day of the flight. Wants constant, reliable access to all the information, as well as live details about her flight on the day. If she doesn't have these, she would be quick to lodge a complaint.
 
-**Name:** Olga Grit Fungal
-**Age:** 19
-**Occupation:** Student
+**Name:** Olga Grit Fungal  
+**Age:** 19  
+**Occupation:** Student  
 
 ### Goals
 - Multiple confirmations (before and during the flight day) of flight details
