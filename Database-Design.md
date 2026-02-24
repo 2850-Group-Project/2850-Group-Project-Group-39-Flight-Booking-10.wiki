@@ -2,9 +2,6 @@
 
 ## Database Construction
 
-// // Use DBML to define your database structure
-// // Docs: https://dbml.dbdiagram.io/docs
-
 Table airport {
   airport_id integer [primary key]
   iata_code varchar [unique, not null, note: "e.g JFK"]
