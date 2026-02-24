@@ -1,4 +1,4 @@
-<img width="2307" height="1957" alt="Untitled(1)" src="https://github.com/user-attachments/assets/90e2b5d6-2aa1-4253-9c17-8fcf490e2437" />
+<img alt="Untitled(1)" src="https://github.com/user-attachments/assets/90e2b5d6-2aa1-4253-9c17-8fcf490e2437" />
 
 ## Database Construction
 
