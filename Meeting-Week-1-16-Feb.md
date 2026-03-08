@@ -1,4 +1,4 @@
-# Sprint 1 – Week 1 Meeting
+# Week 1 Meeting
 
 **Date:** 17 February 2026  
 **Time:** 12:00 - 12:30  
