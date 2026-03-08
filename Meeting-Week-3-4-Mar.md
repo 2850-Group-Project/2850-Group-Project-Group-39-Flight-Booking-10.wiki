@@ -1,4 +1,4 @@
-# Sprint 1 – Week 3 Meeting
+#Week 3 Meeting
 
 **Date:** 4 March 2026  
 **Time:** 11:00 - 11:30  
