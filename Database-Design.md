@@ -30,7 +30,7 @@
 ## Database Construction
 
 Table airport {  
-  airport_id integer [primary key]  
+    airport_id integer [primary key]  
   iata_code varchar [unique, not null, note: "e.g JFK"]  
   name varchar [note: "e.g London Heathrow"]  
   city varchar  
