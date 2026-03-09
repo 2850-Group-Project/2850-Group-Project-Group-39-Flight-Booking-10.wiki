@@ -27,17 +27,9 @@
 
 ---
 
-## Database Construction
-<html><head></head><body><pre><code>Table airport {  
-    airport_id integer [primary key]  
-  iata_code varchar [unique, not null, note: "e.g JFK"]  
-  name varchar [note: "e.g London Heathrow"]  
-  city varchar  
-  country varchar  
-}
 </code></pre>
 <hr>
-<h2>Tables</h2>
+## Tables
 <h3><code>airport</code></h3>
 
 Column | Type | Constraints
