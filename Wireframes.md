@@ -24,5 +24,5 @@
 
 **GET "/profile"**: If user is logged in (user_session data) load profile data, otherwise redirect to login page
 
-**GET "/profile/bookings"*: If user is logged in (user_session data) load profile data, otherwise redirect to login page 
+**GET "/profile/bookings"**: If user is logged in (user_session data) load profile data, otherwise redirect to login page 
 
