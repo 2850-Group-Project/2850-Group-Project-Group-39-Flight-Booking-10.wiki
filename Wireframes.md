@@ -9,7 +9,7 @@
 
 #### Landing Page
 
-<img ="33912cf9-1" src="https://github.com/user-attachments/assets/5f88d48b-99fe-48c6-9ab9-a9c63a9b279d" />
+<img alt="33912cf9-1" src="https://github.com/user-attachments/assets/5681ab1a-ef6e-4958-a87e-57b287e03367" />
 
 - Removed login/register button (user can only make a booking if they are registered, so, they should only be able to see the landing page if they are logged in already)
 - Added return date which should dynamically appear based on toggle
