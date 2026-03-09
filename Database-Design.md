@@ -27,22 +27,215 @@
 
 ---
 
-</code></pre>
+# ✈️ Database Schema
+
 ## Tables
-<h3><code>airport</code></h3>
 
-Column | Type | Constraints
--- | -- | --
-airport_id | integer | PRIMARY KEY
-iata_code | varchar | UNIQUE, NOT NULL — e.g. JFK
-name | varchar | e.g. London Heathrow
-city | varchar |  
-country | varchar |  
+### `airport`
+| Column | Type | Constraints |
+|---|---|---|
+| `airport_id` | integer | PRIMARY KEY |
+| `iata_code` | varchar | UNIQUE, NOT NULL — e.g. `JFK` |
+| `name` | varchar | e.g. `London Heathrow` |
+| `city` | varchar | |
+| `country` | varchar | |
 
+---
 
-<hr>
-<h2>Relationships</h2>
-<pre><code>flight.origin_airport          → airport.airport_id
+### `flight`
+| Column | Type | Constraints |
+|---|---|---|
+| `flight_id` | integer | PRIMARY KEY |
+| `flight_number` | integer | |
+| `origin_airport` | integer | FK → `airport.airport_id` |
+| `destination_airport` | integer | FK → `airport.airport_id` |
+| `scheduled_departure_time` | timestamp | |
+| `scheduled_arrival_time` | timestamp | |
+| `status` | varchar | |
+| `capacity` | integer | |
+
+---
+
+### `booking`
+| Column | Type | Constraints |
+|---|---|---|
+| `booking_id` | integer | PRIMARY KEY |
+| `user_id` | integer | FK → `user.user_id` |
+| `booking_reference` | varchar | UNIQUE |
+| `payment_id` | integer | UNIQUE, FK → `payment.payment_id` |
+| `created_at` | timestamp | DEFAULT `now()` |
+| `booking_status` | varchar | e.g. `pending`, `confirmed`, `cancelled` |
+| `cancelled_at` | timestamp | |
+| `amendable` | bool | DEFAULT `true` |
+
+---
+
+### `booking_segment`
+| Column | Type | Constraints |
+|---|---|---|
+| `booking_segment_id` | integer | PRIMARY KEY |
+| `booking_id` | integer | NOT NULL, FK → `booking.booking_id` |
+| `flight_id` | integer | NOT NULL, FK → `flight.flight_id` |
+| `flight_fare_id` | integer | NOT NULL, FK → `flight_fare.flight_fare_id` |
+
+---
+
+### `passenger`
+| Column | Type | Constraints |
+|---|---|---|
+| `passenger_id` | integer | PRIMARY KEY |
+| `booking_id` | integer | FK → `booking.booking_id` |
+| `email` | varchar | |
+| `checked_in` | bool | DEFAULT `false` |
+| `title` | varchar | e.g. `Mr`, `Mrs`, `Dr` |
+| `first_name` | varchar | |
+| `last_name` | varchar | |
+| `date_of_birth` | date | |
+| `gender` | varchar | As per travel document |
+| `nationality` | varchar | e.g. `GB`, `US` |
+| `document_type` | varchar | `passport`, `national_id`, `residence_permit` |
+| `document_number` | varchar | |
+| `document_country` | varchar | Issuing country, ISO 3166-1 alpha-2 |
+| `document_expiry` | date | |
+
+---
+
+### `seat_assignment`
+| Column | Type | Constraints |
+|---|---|---|
+| `seat_assignment_id` | integer | PRIMARY KEY |
+| `passenger_id` | integer | UNIQUE, FK → `passenger.passenger_id` |
+| `booking_segment_id` | integer | UNIQUE, FK → `booking_segment.booking_segment_id` |
+| `seat_id` | integer | FK → `seat.seat_id` |
+
+---
+
+### `seat`
+| Column | Type | Constraints |
+|---|---|---|
+| `seat_id` | integer | PRIMARY KEY |
+| `flight_id` | integer | NOT NULL, FK → `flight.flight_id` |
+| `seat_code` | varchar | NOT NULL — e.g. `14A`, `2F` |
+| `cabin_class` | varchar | `Economy`, `Business`, `First` |
+| `position` | varchar | `window`, `middle`, `aisle` |
+| `extra_legroom` | boolean | DEFAULT `false` |
+| `exit_row` | boolean | DEFAULT `false` |
+| `reduced_mobility` | boolean | DEFAULT `false` |
+| `status` | varchar | DEFAULT `available` — `available`, `occupied`, `blocked` |
+
+---
+
+### `fare_class`
+| Column | Type | Constraints |
+|---|---|---|
+| `fare_class_id` | integer | PRIMARY KEY |
+| `class_code` | varchar | UNIQUE — e.g. `Y`, `J`, `F` |
+| `cabin_class` | varchar | `Economy`, `Premium Economy`, `Business`, `First` |
+| `display_name` | varchar | e.g. `Economy Standard`, `Business Flex` |
+| `refundable` | boolean | DEFAULT `false` |
+| `cancel_protocol` | varchar | DEFAULT `free cancellation` |
+| `advance_seat_selection` | boolean | DEFAULT `false` |
+| `priority_checkin` | boolean | DEFAULT `false` |
+| `priority_boarding` | boolean | DEFAULT `false` |
+| `lounge_access` | boolean | DEFAULT `false` |
+| `carry_on_allowed` | boolean | DEFAULT `true` |
+| `carry_on_weight_kg` | integer | DEFAULT `7` |
+| `checked_baggage_pieces` | integer | DEFAULT `0` |
+| `checked_baggage_weight_kg` | integer | DEFAULT `0` |
+| `miles_earn_rate` | decimal(3,2) | DEFAULT `1.0` |
+| `minimum_miles_for_booking` | integer | |
+| `description` | text | |
+| `created_at` | timestamp | DEFAULT `now()` |
+| `updated_at` | timestamp | DEFAULT `now()` |
+
+---
+
+### `flight_fare`
+| Column | Type | Constraints |
+|---|---|---|
+| `flight_fare_id` | integer | PRIMARY KEY |
+| `flight_id` | integer | NOT NULL, FK → `flight.flight_id` |
+| `fare_class_id` | integer | NOT NULL, FK → `fare_class.fare_class_id` |
+| `price` | decimal(10,2) | NOT NULL |
+| `currency` | varchar | DEFAULT `GBP` |
+| `seats_available` | integer | NOT NULL |
+| `sale_start` | timestamp | |
+| `sale_end` | timestamp | |
+
+---
+
+### `user`
+| Column | Type | Constraints |
+|---|---|---|
+| `user_id` | integer | PRIMARY KEY |
+| `email` | varchar | UNIQUE |
+| `password_hash` | varchar | |
+| `first_name` | varchar | |
+| `last_name` | varchar | |
+| `phone_number` | varchar | |
+| `date_of_birth` | date | |
+| `created_at` | timestamp | DEFAULT `now()` |
+| `account_status` | varchar | DEFAULT `active` — `active`, `suspended` |
+
+---
+
+### `payment`
+| Column | Type | Constraints |
+|---|---|---|
+| `payment_id` | integer | PRIMARY KEY |
+| `booking_id` | integer | UNIQUE, FK → `booking.booking_id` |
+| `amount` | decimal(10,2) | |
+| `payment_method` | varchar | e.g. `debit`, `credit`, `paypal` |
+| `payment_status` | varchar | `pending`, `paid`, `refunded` |
+| `paid_at` | timestamp | |
+| `provider_reference` | varchar | e.g. `Halifax` |
+| `currency` | varchar | DEFAULT `GBP` |
+
+---
+
+### `notification`
+| Column | Type | Constraints |
+|---|---|---|
+| `notification_id` | integer | PRIMARY KEY |
+| `user_id` | integer | FK → `user.user_id` |
+| `type` | varchar | |
+| `message` | text | |
+| `created_at` | timestamp | DEFAULT `now()` |
+| `read_at` | timestamp | |
+
+---
+
+### `staff`
+| Column | Type | Constraints |
+|---|---|---|
+| `staff_id` | integer | PRIMARY KEY |
+| `email` | varchar | UNIQUE |
+| `password_hash` | varchar | |
+| `first_name` | varchar | |
+| `last_name` | varchar | |
+| `phone_number` | varchar | |
+| `role` | varchar | |
+| `created_at` | timestamp | DEFAULT `now()` |
+
+---
+
+### `complaint`
+| Column | Type | Constraints |
+|---|---|---|
+| `complaint_id` | integer | PRIMARY KEY |
+| `user_id` | integer | FK → `user.user_id` |
+| `type` | varchar | |
+| `message` | text | |
+| `created_at` | timestamp | |
+| `status` | varchar | |
+| `handled_by_staff_id` | integer | FK → `staff.staff_id` |
+
+---
+
+## Relationships
+
+```
+flight.origin_airport          → airport.airport_id
 flight.destination_airport     → airport.airport_id
 
 booking_segment.flight_id      → flight.flight_id
@@ -64,6 +257,6 @@ flight_fare.fare_class_id → fare_class.fare_class_id
 seat.flight_id → flight.flight_id
 
 notification.user_id → user.user_id
-complaint.user_id              → user.user_id
-complaint.handled_by_staff_id  → staff.staff_id
-</code></pre></body></html>
+complaint.user_id             → user.user_id
+complaint.handled_by_staff_id → staff.staff_id
+```
