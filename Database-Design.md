@@ -28,7 +28,6 @@
 ---
 
 </code></pre>
-<hr>
 ## Tables
 <h3><code>airport</code></h3>
 
