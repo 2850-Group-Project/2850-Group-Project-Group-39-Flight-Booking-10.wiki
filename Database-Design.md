@@ -36,9 +36,7 @@
   country varchar  
 }
 </code></pre>
-<p>Here's the formatted version:</p>
 <hr>
-<h1>✈️ Database Schema</h1>
 <h2>Tables</h2>
 <h3><code>airport</code></h3>
 
