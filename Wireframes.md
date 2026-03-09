@@ -16,4 +16,13 @@
 - Passenger "button" should be a drop down that allows the user to added multiple adults/children/etc for that specific flight booking
 
 - When clicking search, DB should return flights within 10 days either side of of the departure/return dates
-- DB search query should take into account the dates, as well as the start and end destinations 
+- DB search query should take into account the dates, as well as the start and end destinations
+
+#### Landing Page - Routes
+
+**GET "/flights/search"**: User inputs data on the landing page form, the data is sent as a GET request to the flights/search route, which returns the list of flights based on that data. The flights/search page is then rendered using the returned data
+
+**GET "/profile"**: If user is logged in (user_session data) load profile data, otherwise redirect to login page
+
+**GET "/profile/bookings"*: If user is logged in (user_session data) load profile data, otherwise redirect to login page 
+
