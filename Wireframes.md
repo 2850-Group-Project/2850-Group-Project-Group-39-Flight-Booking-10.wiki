@@ -51,7 +51,3 @@
 
 **POST "/register"**: Creates a new user in the database via `AuthService.register(...)`. On success redirects to **/login**; otherwise re-renders `register.peb` with an error.
 
-**GET "/home"**: Checks `UserSession`. If missing, redirects to **/login**. If present, renders `home.peb` with the session object.
-
-**GET "/logout"**: Clears the user session and redirects to **/** (which routes back into the login flow).
-
