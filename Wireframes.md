@@ -285,7 +285,8 @@
 ## Second Iteration - Security Fix (Staff Registration Invite Code)
 
 #### Change Summary
-<img alt=“staff-register-second_fixed_wireframe” src=“ https://github.com/user-attachments/assets/9a370975-d22a-47b3-87cd-d3c932c4b4e8” />
+
+<img alt= " staff-register-second_fixed_wireframe " src= " https://github.com/user-attachments/assets/256c0bc0-dee5-4a31-b8e5-9af2a08f70d6" />
 
 - Addressed a **security flaw** where anyone could access `/staff/register` and create a staff account.
 - Added an **invite code validation step** in the backend so only users with the correct code can create staff accounts.
