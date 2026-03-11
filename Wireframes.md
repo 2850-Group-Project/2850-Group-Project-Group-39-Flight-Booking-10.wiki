@@ -46,3 +46,26 @@
 **GET "/login"**: Renders `login.peb` (User Login UI). If an error exists, it is displayed in the template.
 
 **POST "/login"**: Reads email/password from the form, validates against the database using `AuthService.login(email, password)`. If valid, it loads the user record using `UserTableAccess().findByEmail(email)`, stores session data in `UserSession`, then redirects to **/home**. If invalid, it re-renders `login.peb` with `"Invalid credentials"`.
+
+## First Iteration - Login/User Registration Page Focus
+
+#### User Registration Page (Create Account)
+
+<img alt="user-register-fixed_wireframe" src="https://github.com/user-attachments/assets/3e824ece-77e4-4a45-b858-4b1aa997586c" />
+
+- Split the original combined wireframe login page into separate pages for clearer flows: user login, user register, staff login, and staff register.
+- Added a persistent top-right “Log In” button so users can return to the login page at any time without needing browser back navigation.
+- Registration form collects first name, last name, email, and password. First/last name are optional UI fields, while email/password are required for account creation.
+- Included “Google/Apple” buttons as placeholder UI elements (non-functional) to match the intended design language.
+- Added basic UX indicators (e.g., “STRONG PASSWORD” label) and agreement checkboxes; Terms/Privacy links are placeholders.
+- Successful registration redirects users to the login page, while duplicate accounts trigger an error message rendered in the same page.
+
+#### User Registration Page - Routes
+
+**GET "/register"**: Renders the user registration page (`register.peb`). This is the entry point for new users creating an account.
+
+**POST "/register"**: Receives form parameters (`email`, `password`, `firstName`, `lastName`) and calls `AuthService.register(...)`.  
+- If registration succeeds, redirects to **"/login"**.  
+- If the user already exists, re-renders `register.peb` with an `error` message.
+
+**GET "/login"**: Provides a direct navigation target for the topbar “Log In” button and for post-registration redirect.
