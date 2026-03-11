@@ -91,3 +91,26 @@
 **POST "/staff/login"**: Receives staff credentials (`email`, `password`) and validates them through `StaffAuthService.login(email, password)`.  
 - If valid, sets `StaffSession(staffEmail = email)` and redirects to **"/staff/dashboard"**.  
 - If invalid, re-renders `staff_login.peb` with `error = "Invalid staff credentials"`.
+
+## First Iteration - Login/Staff Registration Focus
+
+#### Staff Registration Page
+
+<img alt="staff-register-fixed_wireframe" src="https://github.com/user-attachments/assets/a71e7f21-dfc2-40bb-86bf-7f6c9932293c" />
+
+- Implemented a dedicated **Staff Registration** page to support onboarding for staff accounts without mixing staff and user registration flows.
+- Added clear onboarding messaging (“Staff Onboarding”) and highlighted the two key inputs expected for staff accounts:
+  - **Profile** details (first/last name)
+  - **Role** field to support future access control (e.g., `admin`, `customer_service`)
+- Built a registration form that posts to `/staff/register` and writes staff data into the database via `StaffAuthService.register(...)`.
+- Added error feedback handling: if registration fails (e.g., staff already exists), the page is re-rendered with an `error` message.
+- Included a **“Back to Login”** link so staff can return to `/staff/login` immediately after registration.
+
+#### Staff Registration Page - Routes
+
+**GET "/staff/register"**: Renders the staff registration page (`staff_register.peb`).
+
+**POST "/staff/register"**: Receives staff registration fields (`firstName`, `lastName`, `email`, `password`, `role`) and calls `StaffAuthService.register(email, password, firstName, lastName, role)`.  
+- If successful, redirects to **"/staff/login"**.  
+- If unsuccessful, re-renders `staff_register.peb` with `error = "Staff already exists"`.
+
