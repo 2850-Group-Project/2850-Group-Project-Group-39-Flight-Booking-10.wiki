@@ -56,7 +56,7 @@ We agreed to expand the database by adding **more flight records**, including:
 
 ## 5. Next Meeting
 
-**Date:** 10 March 2026 
+**Date:** 11 March 2026 
 
 **Focus:**
 - Confirm expanded flight dataset is working end-to-end
