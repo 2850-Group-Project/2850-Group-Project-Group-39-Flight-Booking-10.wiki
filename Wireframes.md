@@ -208,3 +208,76 @@
 **GET "/staff/logout"**:  
 - Clears `StaffSession` and redirects to **"/staff/login"**.
 
+## First Iteration - S3-/Staff Bookings Page Focus
+
+#### Staff Bookings
+
+<img alt="staff-bookings-fixed_wirefram" src="https://github.com/user-attachments/assets/e9874fba-445d-4387-972e-c99e40f798bf" />
+
+- Implemented a staff-facing **Bookings** management page to create and maintain booking records in the database.
+- The page is split into two main sections:
+  - **Create Booking (top card)**: staff can create a booking with passenger details, select a flight, and set booking status.
+  - **Existing Bookings (bottom card)**: staff can update an existing booking’s status, flight, and seat assignment.
+- Added consistent top navigation with staff identity pill plus styled navigation buttons:
+  - **Dashboard** → `/staff/dashboard`
+  - **Logout** → `/staff/logout`
+- Added **search by Booking ID**:
+  - Search form submits `GET /staff/bookings?q=<bookingId>`
+  - Results are filtered server-side using the booking table primary key.
+
+#### Staff Bookings - Database Behaviours
+
+- **Create Booking** inserts a new record set across related tables:
+  - `BookingTable`: creates a new booking reference (`BK-...`), `createdAt`, `bookingStatus`, plus defaults (`paymentId=null`, `userId=null`, etc.)
+  - `PassengerTable`: creates a passenger row linked to the new booking (`bookingId`)
+  - `BookingSegmentTable`: creates a segment linking booking → flight (`flightId`)
+  - `SeatAssignmentTable`: creates a seat assignment record linked to passenger + booking segment (seat starts as `null`)
+- Optional seat assignment on create:
+  - If a seat is selected, the backend validates:
+    - the seat exists
+    - the seat belongs to the selected flight
+    - the seat status is `"available"`
+  - If valid, it updates:
+    - `SeatTable.status` → `"occupied"`
+    - `SeatAssignmentTable.seatId` → selected seat id
+
+- **Update Booking** supports three dimensions of updates:
+  1. **Status update**: updates `BookingTable.bookingStatus`
+  2. **Flight update** (via `BookingSegmentTable.flightId`):
+     - If flight changes, the system clears seat assignment:
+       - old seat (if any) is set back to `"available"`
+       - seat assignment is set to `null`
+  3. **Seat update** (only if flight did not change):
+     - If seat cleared: old seat becomes `"available"`, assignment becomes `null`
+     - If seat selected: checks seat belongs to the current flight, then:
+       - old seat becomes `"available"` (if different)
+       - new seat becomes `"occupied"`
+       - assignment updates to new seat id
+
+#### Staff Bookings - Routes
+
+**GET "/staff/bookings"**:  
+- Requires `StaffSession`; if missing, redirects to **"/staff/login"**.  
+- Reads optional query param:
+  - `q` → booking id filter  
+- Loads:
+  - staff details from `StaffTable` for header display (`staffName`, `staffRole`)
+  - flights list from `FlightTable` (joined with `AirportTable` aliases) to populate flight dropdowns
+  - `seatsByFlight` map from `SeatTable` to populate the seat dropdown (filtered per booking’s current flight)
+  - bookings list from joined tables:
+    - `BookingTable`, `PassengerTable`, `BookingSegmentTable`, `SeatAssignmentTable`, `SeatTable`
+  - bookings are filtered by `BookingTable.id` when `q` is present  
+- Renders **"staff_bookings.peb"** with:
+  - `staffName`, `staffRole`, `flights`, `q`, `seatsByFlight`, `bookings`
+
+**POST "/staff/bookings/create"**:  
+- Validates required fields: `passengerEmail`, `flightId`, `bookingStatus`.  
+- Inserts into booking + passenger + segment + seat assignment tables inside a transaction.  
+- Optionally assigns a seat if valid for that flight.  
+- Redirects back to **"/staff/bookings"**.
+
+**POST "/staff/bookings/update"**:  
+- Updates booking status if provided.  
+- Updates booking’s flight via `BookingSegmentTable` and resets seat if flight changed.  
+- Updates seat assignment only when seat belongs to the selected flight.  
+- Redirects back to **"/staff/bookings"**.
