@@ -46,8 +46,3 @@
 **GET "/login"**: Renders `login.peb` (User Login UI). If an error exists, it is displayed in the template.
 
 **POST "/login"**: Reads email/password from the form, validates against the database using `AuthService.login(email, password)`. If valid, it loads the user record using `UserTableAccess().findByEmail(email)`, stores session data in `UserSession`, then redirects to **/home**. If invalid, it re-renders `login.peb` with `"Invalid credentials"`.
-
-**GET "/register"**: Renders `register.peb` so new users can create an account.
-
-**POST "/register"**: Creates a new user in the database via `AuthService.register(...)`. On success redirects to **/login**; otherwise re-renders `register.peb` with an error.
-
