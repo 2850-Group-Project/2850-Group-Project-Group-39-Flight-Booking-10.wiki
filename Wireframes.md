@@ -26,3 +26,32 @@
 
 **GET "/profile/bookings"**: If user is logged in (user_session data) load profile data, otherwise redirect to login page 
 
+
+## First Iteration – Login/User Login Page Focus
+
+#### User Login Page
+
+<img alt="User login page fixed wireframe" src="https://github.com/user-attachments/assets/afab93eb-18a3-439f-9187-530a7a975396" />
+
+- Based on the initial wireframe (single combined login concept), I split authentication into four dedicated pages: **User Login**, **User Register**, **Staff Login**, and **Staff Register**. This reduces UI complexity and avoids mixing user/staff flows on one screen.
+- The **User Login** page follows the SkyFlow visual style (two-column layout with a left “hero” section + right login card).
+- The social buttons (Google/Apple) are present for UI completeness, but the real authentication path is **email + password**.
+- Navigation links are included to support the intended user journeys:
+  - “Create Account” links to **/register**
+  - “Login as staff” links to **/staff/login**
+- Error handling is supported: when credentials are invalid, the page re-renders with an **error message** shown inside the login card (via Pebble `{% if error %}`).
+
+#### User Login – Routes
+
+**GET "/login"**: Renders `login.peb` (User Login UI). If an error exists, it is displayed in the template.
+
+**POST "/login"**: Reads email/password from the form, validates against the database using `AuthService.login(email, password)`. If valid, it loads the user record using `UserTableAccess().findByEmail(email)`, stores session data in `UserSession`, then redirects to **/home**. If invalid, it re-renders `login.peb` with `"Invalid credentials"`.
+
+**GET "/register"**: Renders `register.peb` so new users can create an account.
+
+**POST "/register"**: Creates a new user in the database via `AuthService.register(...)`. On success redirects to **/login**; otherwise re-renders `register.peb` with an error.
+
+**GET "/home"**: Checks `UserSession`. If missing, redirects to **/login**. If present, renders `home.peb` with the session object.
+
+**GET "/logout"**: Clears the user session and redirects to **/** (which routes back into the login flow).
+
