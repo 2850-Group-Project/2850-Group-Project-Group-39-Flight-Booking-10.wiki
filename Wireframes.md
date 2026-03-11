@@ -148,3 +148,63 @@
   - `flights` (recent flight list)
 - Renders **"staff_dashboard.peb"** with the computed model.
 
+## First Iteration - S2-Flights/Staff Flights Page Focus
+
+#### Staff Flights
+
+<img alt="staff-flights-fixed_wireframe" src="https://github.com/user-attachments/assets/8836ba5d-9cbf-4860-b50a-5864f3368188" />
+
+- Implemented a staff-facing **Flight Scheduler** page to manage flight records directly from the database.
+- Page layout is split into two functional panels:
+  - **Left panel (Create / Edit Flight)**: a form that switches mode depending on whether an `edit` query parameter is present.
+  - **Right panel (Flights List + Search)**: displays existing flights and provides quick actions (Edit / Delete).
+- Added a top navigation bar with consistent staff portal links:
+  - **Dashboard** → `/staff/dashboard`
+  - **Logout** → `/staff/logout`
+- Added flight search by **flight number**:
+  - Search box submits `GET /staff/flights?q=...`
+  - Filtering happens server-side (Exposed query), returning only matching flights.
+  - “Clear” resets the query by linking back to `/staff/flights`.
+
+#### Staff Flights - Database Behaviours
+
+- **Create Flight** inserts a new row into `FlightTable`:
+  - `flightNumber`, `originAirport`, `destinationAirport`, `scheduledDepartureTime`, `scheduledArrivalTime`, `status`, `capacity`
+- Automatically generates seat records for new flights:
+  - After inserting a flight, `createSeatsForFlight(newFlightId, capacity)` bulk-inserts seats into `SeatTable`
+  - Seat codes are generated sequentially (e.g., `1A…1F`, `2A…2F`, etc.) up to `capacity` (defaulting to 180 if not provided)
+- **Update Flight** updates `FlightTable` by flight id:
+  - Also calls `createSeatsForFlight(id, capacity)` (but it will not duplicate seats because it exits if seats already exist)
+- **Delete Flight** deletes the flight row by id (note: if foreign keys exist, deletion may require cascading or manual cleanup depending on DB constraints)
+
+#### Staff Flights - Routes
+
+**GET "/staff/flights"**:  
+- Requires `StaffSession`; if missing, redirects to **"/staff/login"**.  
+- Reads optional query params:
+  - `edit` → sets edit mode and populates `editFlight`
+  - `q` → filters flights by flight number (partial match)  
+- Loads:
+  - `airports` list from `AirportTable` for dropdowns
+  - `flights` list from `FlightTable` joined with `AirportTable` aliases for IATA route display  
+- Renders **"staff_flights.peb"** with:
+  - `airports`, `flights`, `q`, `editId`, `editFlight`, plus `error`/`ok` messages
+
+**POST "/staff/flights/create"**:  
+- Validates origin/destination selection and prevents origin = destination.  
+- Inserts new flight into `FlightTable`.  
+- Determines `newFlightId`, then calls `createSeatsForFlight(newFlightId, capacity)`.  
+- Redirects back to **"/staff/flights?ok=Flight created"**.
+
+**POST "/staff/flights/update"**:  
+- Validates id and route fields, updates flight row by id.  
+- Calls `createSeatsForFlight(id, capacity)` (no-op if seats already exist).  
+- Redirects back to **"/staff/flights?ok=Flight updated"**.
+
+**POST "/staff/flights/delete"**:  
+- Deletes the flight row by id.  
+- Redirects back to **"/staff/flights?ok=Flight deleted"**.
+
+**GET "/staff/logout"**:  
+- Clears `StaffSession` and redirects to **"/staff/login"**.
+
