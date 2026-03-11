@@ -114,3 +114,37 @@
 - If successful, redirects to **"/staff/login"**.  
 - If unsuccessful, re-renders `staff_register.peb` with `error = "Staff already exists"`.
 
+## First Iteration - S1-Dashboard/Staff Dashboard Page Focus
+
+#### Staff Dashboard
+
+<img alt="staff-dashboard-fixed_wireframe" src="https://github.com/user-attachments/assets/6f4c44c2-5f94-4cb1-8cf4-5149ef8e03e7" />
+
+- Built a dedicated **Staff Dashboard** as the entry point after successful staff authentication.
+- Implemented a full staff-portal layout with:
+  - **Left sidebar navigation** (Operations Control, Flight Scheduler, Bookings, etc.)
+  - **Top bar quick actions** (Flight Scheduler / Bookings / Logout) and staff profile display (name + role).
+- Dashboard content is **database-driven** (no hardcoded business data):
+  - **Active Flights** KPI: counts flights where status is not `cancelled`.
+  - **Departures Today** KPI: counts flights whose `scheduledDepartureTime` matches today’s date prefix.
+  - **System Alerts** KPI: counts open complaints (ComplaintTable status = `open`).
+  - **Load Factor**: computed from seat availability (based on SeatTable totals vs non-available seats).
+- Added an “Active Flight Operations” section that lists recent flights from the database:
+  - Shows flight number/id fallback, destination IATA, departure time extraction, status, and capacity.
+  - Explicitly avoids non-existent schema fields (e.g., gate/crew), keeping the UI aligned with current DB structure.
+- Route access is protected using `StaffSession`:
+  - If the staff is not logged in, redirect to `/staff/login`.
+  - Uses the staff email in session to fetch staff name/role from `StaffTable`.
+
+#### Staff Dashboard - Routes
+
+**GET "/staff/dashboard"**:  
+- Checks `StaffSession`; if missing, redirects to **"/staff/login"**.  
+- Loads staff record from `StaffTable` by `session.staffEmail` to derive `staffName` and `staffRole`.  
+- Queries live operational metrics from `FlightTable`, `SeatTable`, and `ComplaintTable`.  
+- Builds a `model` map containing:
+  - `staffEmail`, `staffName`, `staffRole`
+  - `activeFlights`, `departuresToday`, `systemAlerts`
+  - `flights` (recent flight list)
+- Renders **"staff_dashboard.peb"** with the computed model.
+
