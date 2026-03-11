@@ -281,3 +281,27 @@
 - Updates booking’s flight via `BookingSegmentTable` and resets seat if flight changed.  
 - Updates seat assignment only when seat belongs to the selected flight.  
 - Redirects back to **"/staff/bookings"**.
+
+## Second Iteration - Security Fix (Staff Registration Invite Code)
+
+#### Change Summary
+<img alt=“staff-register-second_fixed_wireframe” src=“https://github.com/user-attachments/assets/256c0bc0-dee5-4a31-b8e5-9af2a08f70d6”
+
+- Addressed a **security flaw** where anyone could access `/staff/register` and create a staff account.
+- Added an **invite code validation step** in the backend so only users with the correct code can create staff accounts.
+- If the invite code is incorrect, the registration page is re-rendered with an `error` message and the account is not created.
+- This solution is intentionally lightweight (no DB schema changes) to quickly mitigate the risk while keeping implementation simple.
+
+#### Staff Registration Page - Routes (Updated)
+
+**POST "/staff/register"**: Now validates an additional field: `inviteCode`.
+
+- Reads `inviteCode` from POST form parameters.
+- Compares it against a backend constant (e.g., `expectedInvite = "STAFF-CHECK"`).
+- If invalid:
+  - re-renders `staff_register.peb` with `error = "Invalid invite code"`
+  - stops execution early (`return@post`)
+- If valid:
+  - continues to call `StaffAuthService.register(email, password, firstName, lastName, role)` as before.
+
+> Note: Invite codes are case-sensitive unless the backend normalises them (e.g., `uppercase()`).
