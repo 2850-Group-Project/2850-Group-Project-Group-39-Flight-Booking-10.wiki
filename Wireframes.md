@@ -69,3 +69,25 @@
 - If the user already exists, re-renders `register.peb` with an `error` message.
 
 **GET "/login"**: Provides a direct navigation target for the topbar “Log In” button and for post-registration redirect.
+
+## First Iteration - Login/Staff Login Page Focus
+
+#### Staff Login Page
+
+<img alt="staff-login-fixed_wireframe" src="https://github.com/user-attachments/assets/7e9c2f2b-1fa0-4022-ae9d-2d3804e352cb" />
+
+- Split the original combined wireframe authentication idea into dedicated pages, including a separate **Staff Login** screen to avoid mixing staff/admin access with user access.
+- Built a staff-specific hero panel (“Staff Portal”) to communicate that this is a restricted operational interface (flights, bookings, support requests).
+- Added a **“Back To User Login”** link inside the login card so staff can quickly switch back to the normal user login flow.
+- Implemented a staff sign-in form that posts to `/staff/login` using **email + password**.
+- Included “SSO” and “Security Key” buttons as placeholder UI elements (non-functional) to match the intended design language.
+- On failed login, the same page is re-rendered with an `error` message to provide immediate feedback without leaving the page.
+- On successful login, a staff session is created and the user is redirected to the staff dashboard.
+
+#### Staff Login Page - Routes
+
+**GET "/staff/login"**: Renders the staff login page (`staff_login.peb`).
+
+**POST "/staff/login"**: Receives staff credentials (`email`, `password`) and validates them through `StaffAuthService.login(email, password)`.  
+- If valid, sets `StaffSession(staffEmail = email)` and redirects to **"/staff/dashboard"**.  
+- If invalid, re-renders `staff_login.peb` with `error = "Invalid staff credentials"`.
