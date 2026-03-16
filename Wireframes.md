@@ -327,3 +327,38 @@
 **GET "/profile/bookings"**: Intended navigation target from the profile topbar. If user is logged in, renders the bookings page; otherwise redirects to **/login**. (Implemented separately in the bookings/profile routes file.)
 
 **GET "/logout"**: Clears the `UserSession` cookie and redirects to **/** (or **/login**, depending on the current routing design).
+
+
+## First Iteration - User Profile / My Bookings Page Focus
+
+#### My Bookings Page
+
+<img alt="my-bookings-fixed_wireframe" src="https://github.com/user-attachments/assets/2d46b5e0-9084-46d0-8b8d-8ec9c0cf2bd4" />
+
+- Implemented a dedicated **My Bookings** page where users can view booking history pulled directly from the database (no hard-coded data).
+- Displays booking-level information (e.g., booking reference, booking id, created date/time, status).
+- Displays segment-level information under each booking (flight number, route using airport codes/names, scheduled departure/arrival, and seat code when assigned).
+- Added filtering controls to help users locate bookings more efficiently:
+  - Booking search uses **Booking ID** because it is the most precise identifier (more reliable than searching passenger/user strings).
+  - Status filter allows quick filtering by booking state (e.g., confirmed vs cancelled).
+- Added a working **Cancel** flow so the user can cancel an eligible booking and immediately see the status updated on the page.
+
+#### My Bookings – Routes
+
+**GET "/profile/bookings"**: Renders `my_bookings.peb` (My Bookings UI).  
+- Requires `UserSession`. If session is missing, redirects to **/login**.  
+- Loads the logged-in user record from `UserTable` using the email stored in session. If the user cannot be resolved, redirects to **/404**.  
+- Queries the database to fetch the user’s bookings from `BookingTable` (filtered by `BookingTable.userId`).  
+- Joins booking segments and flight/airport tables (via `BookingSegmentTable`, `FlightTable`, `AirportTable`) to display route and flight details, and joins seat tables (via `SeatAssignmentTable`, `SeatTable`) to display seat information when available.  
+- Supports optional query parameters for filtering:
+  - `q` (optional): filters by **booking id** (numeric)
+  - `status` (optional): filters by **booking status** (e.g., `pending`, `confirmed`, `cancelled`)
+- Groups rows by booking so each booking can display multiple segments in the UI.
+
+**POST "/profile/bookings/cancel"**: Cancels a booking owned by the logged-in user.  
+- Requires `UserSession`. If session is missing, redirects to **/login**.  
+- Reads `bookingId` from the form, verifies the booking belongs to the current user (`BookingTable.userId` match).  
+- Updates `BookingTable.bookingStatus` to `cancelled` and sets `cancelledAt` if your schema supports it.  
+- Redirects back to **/profile/bookings** after updating.
+
+**GET "/404"**: Renders `404.peb` with HTTP 404 status for unimplemented/invalid pages.
