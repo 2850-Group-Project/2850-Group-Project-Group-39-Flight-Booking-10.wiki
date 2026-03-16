@@ -306,3 +306,24 @@
   - continues to call `StaffAuthService.register(email, password, firstName, lastName, role)` as before.
 
 > Note: Invite codes are case-sensitive unless the backend normalises them (e.g., `uppercase()`).
+
+## First Iteration - User Dashboard/My Profile PageFocus
+
+#### My Profile Page (My Account)
+
+<img alt="my-profile-page-fixed_wireframe" src="https://github.com/user-attachments/assets/b0f7e690-062f-41e3-8fdf-6ad88a485ca8" />
+
+- Implemented a dedicated **My Profile / My Account** page to separate account management from the flight search landing page.
+- Page is **session-protected**: users must be logged in (valid `UserSession`) to access the profile. Unauthenticated access redirects to **/login**.
+- Displays key account details using session + database-backed user data (e.g., first name shown in the UI, email as the account identifier).
+- **My Bookings** button links to `/profile/bookings`
+- **Logout** button links to `/logout`
+- Designed as a foundation for future iterations (e.g., editing personal details, updating password, loyalty/profile settings), while keeping current scope aligned with Sprint 1.
+
+#### My Profile – Routes
+
+**GET "/profile"**: If `UserSession` exists, renders `my_profile.peb` with session/user data. If no session exists, redirects to **/login**.
+
+**GET "/profile/bookings"**: Intended navigation target from the profile topbar. If user is logged in, renders the bookings page; otherwise redirects to **/login**. (Implemented separately in the bookings/profile routes file.)
+
+**GET "/logout"**: Clears the `UserSession` cookie and redirects to **/** (or **/login**, depending on the current routing design).
