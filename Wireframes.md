@@ -362,3 +362,36 @@
 - Redirects back to **/profile/bookings** after updating.
 
 **GET "/404"**: Renders `404.peb` with HTTP 404 status for unimplemented/invalid pages.
+
+
+## Second Iteration - Password Confirmation (User Registration)
+
+#### User Registration Page (Create Account)
+
+<img alt="User registration page second iteration fixed wireframe" src="https://github.com/user-attachments/assets/008e21a7-42d0-48bd-9cd6-cec779b01782" />
+
+- Added a **“Confirm Password”** field so users must enter their new password twice to reduce signup errors.
+- Registration now **fails with an inline error** if `password` and `confirmPassword` do not match, and no user record is created.
+
+#### User Registration Page - Routes
+
+**POST "/register"**: Receives form parameters (`email`, `password`, `confirmPassword`, `firstName`, `lastName`) and validates that `password == confirmPassword` before calling `AuthService.register(...)`.  
+- If passwords do not match, re-renders `register.peb` with an `error` message.  
+- If passwords match, continues with existing registration flow (success → redirect to **"/login"**, failure → show `"User already exists"`).
+
+
+## Third Iteration - Password Confirmation (Staff Registration)
+
+#### Staff Registration Page
+
+<img alt="Staff registration page third iteration fixed wireframe" src="https://github.com/user-attachments/assets/09a3216f-8566-41eb-bb7b-3e1bebaec5d6" />
+
+- Added a **“Confirm Password”** field so staff must enter their new password twice.
+- Staff registration now **fails with an inline error** if `password` and `confirmPassword` do not match, before any staff account creation happens.
+
+#### Staff Registration Page - Routes
+
+**POST "/staff/register"**: Receives form parameters (`firstName`, `lastName`, `email`, `password`, `confirmPassword`, `inviteCode`, `role`) and validates that `password == confirmPassword` before invite-code validation and `StaffAuthService.register(...)`.  
+- If passwords do not match, re-renders `staff_register.peb` with an `error` message.  
+- If invite code is invalid, re-renders `staff_register.peb` with an `error` message.  
+- If both checks pass, continues with existing registration flow (success → redirect to **"/staff/login"**, failure → show `"Staff already exists"`).
