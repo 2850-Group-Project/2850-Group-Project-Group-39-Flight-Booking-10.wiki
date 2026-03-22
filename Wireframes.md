@@ -395,3 +395,64 @@
 - If passwords do not match, re-renders `staff_register.peb` with an `error` message.  
 - If invite code is invalid, re-renders `staff_register.peb` with an `error` message.  
 - If both checks pass, continues with existing registration flow (success → redirect to **"/staff/login"**, failure → show `"Staff already exists"`).
+
+## First Iteration - User Change Request / Staff Notifications Focus
+
+#### User Change Request Page
+
+<img alt="user-change-request-fixed_wireframe" src="https://github.com/user-attachments/assets/a017d21d-3ef7-4509-a1a5-182ea080522c" />
+
+- Implemented a dedicated **Change Request** page that users access from the **My Bookings** “Change” action (instead of directly editing bookings in-place).
+- Submits change requests into a new `change_request` table so requests can be reviewed/processed by staff before any booking/segment changes are applied.
+- Captures request-level details including:
+  - `requestId` (unique request identifier)
+  - booking + segment references (which booking/segment is being changed)
+  - requested changes (new flight and/or new seat)
+  - request status (e.g., pending / approved / rejected / cancelled)
+- Added flight re-selection support by allowing users to **search by flight number** and pick a new flight option from the results.
+- Added a small topbar navigation button to return directly back to **My Bookings**.
+
+#### User Change Request – Routes
+
+**GET "/profile/change-request"**: Renders the user change request page (Change Request UI).  
+- Requires `UserSession`. If session is missing, redirects to **/login**.  
+- Loads the target booking/segment context so the user knows what they are requesting to change.  
+- Loads available flight options and supports search by flight number (query param-based filtering) to reduce scrolling.
+
+**POST "/profile/change-request"**: Creates a new change request record for the logged-in user.  
+- Requires `UserSession`. If session is missing, redirects to **/login**.  
+- Validates the booking/segment belongs to the logged-in user before inserting a request.  
+- Inserts a row into `change_request` containing the current flight reference and the requested flight/seat values, with initial `status = "pending"`.  
+- Redirects back to **/profile/bookings** (or returns to the change request page with an error if validation fails).
+
+
+
+#### Staff Notifications Page (Change Requests)
+
+<img alt="staff-notifications-fixed_wireframe" src="https://github.com/user-attachments/assets/9914f251-3a0c-4334-b6e0-5d32f847bf1d" />
+
+- Implemented a staff-side **Notifications** page to manage user-submitted change requests.
+- Displays a list of requests from the `change_request` table including request id, related booking/segment, requested flight/seat, timestamps, and current status.
+- Added a **Request ID search** to quickly locate a specific request (more precise than free-text searching).
+- Added staff controls:
+  - **Complete** action: updates request status to `complete` (so requests can be marked processed without deleting).
+  - **Delete** action: removes the request record (separate from complete so “complete-but-not-deleted” remains possible).
+
+#### Staff Notifications – Routes
+
+**GET "/staff/notifications"**: Renders the staff notifications page (Change Request management UI).  
+- Requires `StaffSession`. If session is missing, redirects to **/staff/login**.  
+- Queries `change_request` to list requests (ordered newest-first).  
+- Supports optional query param:
+  - `q` (optional): filters by **request id** (numeric)
+
+**POST "/staff/notifications/update"**: Updates the status of a change request.  
+- Requires `StaffSession`. If session is missing, redirects to **/staff/login**.  
+- Reads `requestId` and `status` from the form.  
+- Updates `change_request.status` (e.g., sets to `complete`) and updates `updated_at`.  
+- Redirects back to **/staff/notifications**.
+
+**POST "/staff/notifications/delete"**: Deletes a change request.  
+- Requires `StaffSession`. If session is missing, redirects to **/staff/login**.  
+- Reads `requestId` from the form and deletes the matching request row.  
+- Redirects back to **/staff/notifications**.
