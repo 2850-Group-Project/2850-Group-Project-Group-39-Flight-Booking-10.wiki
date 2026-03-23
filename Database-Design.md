@@ -230,6 +230,23 @@
 
 ---
 
+### `change_request` (NEW)
+| Column | Type | Constraints |
+|---|---|---|
+| `change_request_id` | integer | PRIMARY KEY |
+| `user_id` | integer | NOT NULL, FK → `user.user_id` |
+| `booking_id` | integer | NOT NULL, FK → `booking.booking_id` |
+| `booking_segment_id` | integer | NOT NULL, FK → `booking_segment.booking_segment_id` |
+| `current_flight_id` | integer | FK → `flight.flight_id` |
+| `requested_flight_id` | integer | FK → `flight.flight_id` |
+| `requested_seat_id` | integer | FK → `seat.seat_id` |
+| `reason` | text | Optional user reason |
+| `status` | varchar | DEFAULT `pending` — `pending`, `approved`, `rejected`, `cancelled`, `complete` |
+| `created_at` | timestamp | DEFAULT `now()` |
+| `updated_at` | timestamp | DEFAULT `now()` |
+
+---
+
 ## Relationships
 
 ```
@@ -257,4 +274,26 @@ seat.flight_id → flight.flight_id
 notification.user_id → user.user_id
 complaint.user_id             → user.user_id
 complaint.handled_by_staff_id → staff.staff_id
+
+change_request.user_id            → user.user_id
+change_request.booking_id         → booking.booking_id
+change_request.booking_segment_id → booking_segment.booking_segment_id
+change_request.current_flight_id  → flight.flight_id
+change_request.requested_flight_id→ flight.flight_id
+change_request.requested_seat_id  → seat.seat_id
 ```
+
+---
+
+## New Addition - `change_request` (Design Rationale)
+
+- **Why it is needed:** We identified that allowing users to directly modify `booking` / `booking_segment` records from the user-facing My Bookings page would break the intended permission model. Booking changes (flight reassignment, seat reassignment) are operational actions that should remain staff-controlled.
+- **What it represents:** `change_request` stores a user-submitted amendment request linked to a specific booking and booking segment, capturing the user’s intended changes (flight and/or seat) without mutating the underlying booking data immediately.
+- **Key design points:**
+  - Each request has a unique `change_request_id` and is tied to ownership via `user_id`.
+  - The request references both the current booking context (`booking_id`, `booking_segment_id`, `current_flight_id`) and the desired target (`requested_flight_id`, `requested_seat_id`).
+  - A `status` column supports an approval workflow so staff can review and progress the request (e.g., `pending` → `approved/rejected` → `complete`), while users can also withdraw via `cancelled`.
+  - `created_at` / `updated_at` enable auditing and make it clear when a request was submitted or processed.
+- **How it is used in the system:**
+  - User-side: a “Change” action creates a `change_request` record rather than editing bookings directly.
+  - Staff-side: the Notifications page lists `change_request` records, allows filtering by request id, and allows updating status (and deletion when appropriate).
