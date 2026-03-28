@@ -456,3 +456,44 @@
 - Requires `StaffSession`. If session is missing, redirects to **/staff/login**.  
 - Reads `requestId` from the form and deletes the matching request row.  
 - Redirects back to **/staff/notifications**.
+
+## First Iteration – Seat Selection Page Focus (New Page Added)
+
+#### Seat Selection Page
+
+<img alt="seat-selection-fixed_wireframe" src="https://github.com/user-attachments/assets/07feae7f-a2fd-4b58-9a1a-5a36cb046dc2" />
+
+- Added a new **Seat Selection** page (`seat_selection.peb`) which was **not included in the original wireframe**.  
+- In the original wireframe, the booking flow included a **Flight Details / Fare Class Selection** page between search results and passenger details.  
+  - Original flow: **Search Results → Flight Details / Fare Class Selection → Passenger Details → Payment**
+- Our current implementation flow differs due to how the booking session is handled:
+  - Current flow: **Search Results → Passenger Details → Seat Selection → Payment**
+- The page renders an **interactive seat map** (clickable seat buttons) instead of a simple dropdown/table selection UI.
+- Seat map layout is generated using **flight capacity tiers** (3 aircraft categories):
+  - **Narrow-body** (≤ 180 seats): 6 seats per row (ABC | DEF)
+  - **Wide-body** (≤ 350 seats): 8 seats per row (AB | CDEF | GH)
+  - **Jumbo-jet** (> 350 seats): 10 seats per row (ABC | DEFG | HJK)
+- If seat records exist in the database for the selected flight, the UI marks seats as **available/occupied** using `seat.status`.  
+  If not, the seat map still renders based on capacity and defaults seats to **available** (so the UX remains usable).
+- The top bar includes navigation back to **My Bookings** and supports the same SkyFlow UI style (dark cards, pills, badge-style metadata, consistent buttons).
+- Seat selection is designed to be **one-click submit**: clicking a seat immediately posts the form (no extra confirmation button required).
+
+#### Seat Selection – Routes
+
+**GET "/flights/seats"**: Renders `seat_selection.peb` (Seat Selection UI).  
+- Requires `UserSession` and `BookingSession`. If missing, redirects to **/login** or **/home**.  
+- Reads the selected outbound flight from `BookingSession.outboundFlightId`. If missing, redirects to **/flights/search**.  
+- Loads flight + route labels using `FlightTableAccess` and `AirportTableAccess`.  
+- Generates the seat map using the flight `capacity` (3 aircraft tiers), and overlays DB seat status if seat rows exist for that flight.  
+- Supports optional query params:
+  - `selected`: highlights a previously-selected seat in the UI
+  - `error`: shows an error message banner
+  - `ok`: shows a success message banner
+
+**POST "/flights/seats"**: Submits a seat choice from the seat map.  
+- Requires `UserSession` and `BookingSession` (ensures booking flow state exists).  
+- Reads `seatCode` from the submitted form.  
+- If DB seats exist for the flight, validates:
+  - the seat code exists for that flight
+  - the seat is still `available`
+- Redirects forward to **"/flights/payment"** carrying the chosen `seatCode` as a query param (or equivalent handoff mechanism in the current flow).
