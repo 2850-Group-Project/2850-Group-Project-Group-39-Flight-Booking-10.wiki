@@ -6,7 +6,7 @@
 - [Week 3 – 4 Mar](Meeting-Week-3-4-Mar)
 - [Week 4 – 11 Mar](Meeting-Week-4-11-Mar)
 - [Week 5 – 18 Mar](Meeting-Week-5-18-Mar)
-
+- [Week 6 – 26 Mar](Meeting-Week-8-26-Mar)
 
 ## Sprint Planning
 - [Sprint 1 Plan](Sprint-1-Plan)
