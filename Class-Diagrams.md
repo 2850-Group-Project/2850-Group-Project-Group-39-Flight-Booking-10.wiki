@@ -1,8 +1,12 @@
-## Class Diagram
+# Class Diagram
 
 ```mermaid
 classDiagram
 direction TB
+
+%% =========================
+%% Core application layer
+%% =========================
 
 class Application {
   +main(args: Array<String>)
@@ -18,193 +22,202 @@ class DBFactory {
 }
 
 class Constants
-
 class PasswordUtil
 
-class AviationStackClient
+Application --> DBFactory : initialises
+Application --> Constants : uses
+
+%% =========================
+%% Session / model layer
+%% =========================
+
+class UserSession
+class StaffSession
+class BookingSession
+class FlightSearch
+class FlightWithFares
+class PassengerInput
+
+Application --> UserSession : session
+Application --> StaffSession : session
+Application --> BookingSession : session
+
+%% =========================
+%% Route layer
+%% =========================
 
 class AuthRoutes
 class StaffAuthRoutes
 class PagesRoutes
-class BookingRoutes
 class FlightRoutes
-class ChangeRequestRoutes
+class BookingRoutes
 class SeatSelectionRoutes
 class PaymentRoutes
 class ConfirmationRoutes
+class ChangeRequestRoutes
 class StaffPagesRoutes
 class StaffBookingsRoutes
 class StaffNotificationsRoutes
 
-class Models {
-  +UserSession
-  +StaffSession
-  +BookingSession
-  +FlightSearch
-  +FlightWithFares
-  +PassengerInput
-  +domain models...
-}
-
-class Tables {
-  +AirportTable
-  +FlightTable
-  +FareClassTable
-  +FlightFareTable
-  +UserTable
-  +BookingTable
-  +PaymentTable
-  +PassengerTable
-  +BookingSegmentTable
-  +SeatTable
-  +SeatAssignmentTable
-  +StaffTable
-  +ComplaintTable
-  +NotificationTable
-  +ChangeRequestTable
-}
-
-class AirportTableAccess
-class BookingSegmentTableAccess
-class BookingTableAccess
-class ComplaintTableAccess
-class FareClassTableAccess
-class FlightFareTableAccess
-class FlightTableAccess
-class NotificationTableAccess
-class PassengerTableAccess
-class PaymentTableAccess
-class SeatAssignmentTableAccess
-class SeatTableAccess
-class StaffTableAccess
-class UserTableAccess
-
-class AirportImportService
-
-%% Core app wiring
-Application --> DBFactory : initialises
 Application --> AuthRoutes : registers
 Application --> StaffAuthRoutes : registers
 Application --> PagesRoutes : registers
-Application --> BookingRoutes : registers
 Application --> FlightRoutes : registers
-Application --> ChangeRequestRoutes : registers
+Application --> BookingRoutes : registers
 Application --> SeatSelectionRoutes : registers
 Application --> PaymentRoutes : registers
 Application --> ConfirmationRoutes : registers
+Application --> ChangeRequestRoutes : registers
 Application --> StaffPagesRoutes : registers
 Application --> StaffBookingsRoutes : registers
 Application --> StaffNotificationsRoutes : registers
-Application --> Models : uses sessions/models
 
-%% Utility / config
-Application --> Constants : uses
-AuthRoutes --> PasswordUtil : uses
-StaffAuthRoutes --> PasswordUtil : uses
+%% =========================
+%% Access layer
+%% =========================
 
-%% API / service
-AirportImportService --> AviationStackClient : uses
-AirportImportService --> AirportTableAccess : writes imported data
+class UserTableAccess
+class StaffTableAccess
+class AirportTableAccess
+class FlightTableAccess
+class FlightFareTableAccess
+class FareClassTableAccess
+class BookingTableAccess
+class BookingSegmentTableAccess
+class PassengerTableAccess
+class PaymentTableAccess
+class SeatTableAccess
+class SeatAssignmentTableAccess
+class NotificationTableAccess
+class ComplaintTableAccess
 
-%% Routes -> access layer
-AuthRoutes --> UserTableAccess : authenticates users
-StaffAuthRoutes --> StaffTableAccess : authenticates staff
+AuthRoutes --> UserTableAccess : login/register
+AuthRoutes --> PasswordUtil : password hashing
 
-PagesRoutes --> UserTableAccess : reads current user
-PagesRoutes --> FlightTableAccess : loads flights
-PagesRoutes --> AirportTableAccess : resolves airports
-PagesRoutes --> BookingTableAccess : reads bookings
-PagesRoutes --> BookingSegmentTableAccess : reads segments
-PagesRoutes --> PassengerTableAccess : reads passengers
-PagesRoutes --> SeatTableAccess : reads seats
-PagesRoutes --> SeatAssignmentTableAccess : reads assignments
+StaffAuthRoutes --> StaffTableAccess : login/register
+StaffAuthRoutes --> PasswordUtil : password hashing
 
-BookingRoutes --> BookingTableAccess : creates/updates booking flow
-BookingRoutes --> PassengerTableAccess : stores passengers
-BookingRoutes --> BookingSegmentTableAccess : manages segments
+PagesRoutes --> UserTableAccess : user profile
+PagesRoutes --> AirportTableAccess : airport lookup
+PagesRoutes --> FlightTableAccess : user flight data
+PagesRoutes --> BookingTableAccess : bookings page
+PagesRoutes --> BookingSegmentTableAccess : booking segments
+PagesRoutes --> PassengerTableAccess : passenger info
+PagesRoutes --> SeatTableAccess : seat info
+PagesRoutes --> SeatAssignmentTableAccess : seat info
 
-FlightRoutes --> FlightTableAccess : flight search
-FlightRoutes --> FlightFareTableAccess : fare lookup
-FlightRoutes --> FareClassTableAccess : fare class lookup
-FlightRoutes --> AirportTableAccess : airport lookup
+FlightRoutes --> AirportTableAccess : search inputs
+FlightRoutes --> FlightTableAccess : search flights
+FlightRoutes --> FlightFareTableAccess : fare options
+FlightRoutes --> FareClassTableAccess : fare details
 
-SeatSelectionRoutes --> FlightTableAccess : reads selected flight
-SeatSelectionRoutes --> AirportTableAccess : reads route
-SeatSelectionRoutes --> SeatTableAccess : reads seat map/status
-SeatSelectionRoutes --> SeatAssignmentTableAccess : writes assignment
-SeatSelectionRoutes --> BookingSegmentTableAccess : gets/creates segment
-SeatSelectionRoutes --> PassengerTableAccess : reads passengers
+BookingRoutes --> BookingTableAccess : booking flow
+BookingRoutes --> PassengerTableAccess : save passengers
+BookingRoutes --> BookingSegmentTableAccess : segments
 
-PaymentRoutes --> PaymentTableAccess : payment records
-PaymentRoutes --> BookingTableAccess : booking payment linkage
-PaymentRoutes --> PassengerTableAccess : reads passenger info
-PaymentRoutes --> SeatAssignmentTableAccess : reads selected seats
+SeatSelectionRoutes --> FlightTableAccess : selected flight
+SeatSelectionRoutes --> AirportTableAccess : route labels
+SeatSelectionRoutes --> PassengerTableAccess : passenger list
+SeatSelectionRoutes --> SeatTableAccess : seat map / status
+SeatSelectionRoutes --> SeatAssignmentTableAccess : save seat assignment
+SeatSelectionRoutes --> BookingSegmentTableAccess : segment lookup/create
 
-ConfirmationRoutes --> BookingTableAccess : confirms booking
-ConfirmationRoutes --> PaymentTableAccess : confirms payment
-ConfirmationRoutes --> PassengerTableAccess : reads final passenger data
-ConfirmationRoutes --> SeatAssignmentTableAccess : reads final seats
+PaymentRoutes --> BookingTableAccess : current booking
+PaymentRoutes --> PassengerTableAccess : passenger data
+PaymentRoutes --> SeatAssignmentTableAccess : selected seats
+PaymentRoutes --> PaymentTableAccess : payment record
 
-ChangeRequestRoutes --> ChangeRequestTableAccess : logical ownership
-ChangeRequestRoutes --> BookingTableAccess : validates booking
-ChangeRequestRoutes --> BookingSegmentTableAccess : validates segment
-ChangeRequestRoutes --> FlightTableAccess : checks requested flight
-ChangeRequestRoutes --> SeatTableAccess : checks requested seat
+ConfirmationRoutes --> BookingTableAccess : final booking
+ConfirmationRoutes --> PaymentTableAccess : payment result
+ConfirmationRoutes --> PassengerTableAccess : passenger summary
+ConfirmationRoutes --> SeatAssignmentTableAccess : seat summary
 
-StaffPagesRoutes --> StaffTableAccess : loads staff info
-StaffPagesRoutes --> FlightTableAccess : loads staff flight pages
-StaffPagesRoutes --> AirportTableAccess : loads routes
+ChangeRequestRoutes --> BookingTableAccess : validate booking
+ChangeRequestRoutes --> BookingSegmentTableAccess : validate segment
+ChangeRequestRoutes --> FlightTableAccess : requested flight
+ChangeRequestRoutes --> SeatTableAccess : requested seat
 
+StaffPagesRoutes --> StaffTableAccess : current staff
+StaffPagesRoutes --> FlightTableAccess : staff flight pages
+StaffPagesRoutes --> AirportTableAccess : route display
+
+StaffBookingsRoutes --> StaffTableAccess : current staff
 StaffBookingsRoutes --> BookingTableAccess : manage bookings
 StaffBookingsRoutes --> BookingSegmentTableAccess : manage segments
 StaffBookingsRoutes --> PassengerTableAccess : manage passengers
-StaffBookingsRoutes --> SeatTableAccess : manage seats
-StaffBookingsRoutes --> SeatAssignmentTableAccess : manage assignments
 StaffBookingsRoutes --> FlightTableAccess : reassign flights
-StaffBookingsRoutes --> StaffTableAccess : current staff
+StaffBookingsRoutes --> SeatTableAccess : manage seats
+StaffBookingsRoutes --> SeatAssignmentTableAccess : manage seat assignments
 
-StaffNotificationsRoutes --> ChangeRequestTableAccess : reads requests
+StaffNotificationsRoutes --> StaffTableAccess : current staff
 StaffNotificationsRoutes --> BookingTableAccess : request context
 StaffNotificationsRoutes --> PassengerTableAccess : request context
-StaffNotificationsRoutes --> StaffTableAccess : current staff
+StaffNotificationsRoutes --> NotificationTableAccess : notifications
 
-%% Access layer -> tables
-AirportTableAccess --> Tables : AirportTable
-BookingSegmentTableAccess --> Tables : BookingSegmentTable
-BookingTableAccess --> Tables : BookingTable
-ComplaintTableAccess --> Tables : ComplaintTable
-FareClassTableAccess --> Tables : FareClassTable
-FlightFareTableAccess --> Tables : FlightFareTable
-FlightTableAccess --> Tables : FlightTable
-NotificationTableAccess --> Tables : NotificationTable
-PassengerTableAccess --> Tables : PassengerTable
-PaymentTableAccess --> Tables : PaymentTable
-SeatAssignmentTableAccess --> Tables : SeatAssignmentTable
-SeatTableAccess --> Tables : SeatTable
-StaffTableAccess --> Tables : StaffTable
-UserTableAccess --> Tables : UserTable
+%% =========================
+%% Table layer
+%% =========================
 
-%% Models / tables relationship
-Models --> Tables : maps DB rows to models
+class AirportTable
+class FlightTable
+class FareClassTable
+class FlightFareTable
+class UserTable
+class BookingTable
+class PaymentTable
+class PassengerTable
+class BookingSegmentTable
+class SeatTable
+class SeatAssignmentTable
+class StaffTable
+class ComplaintTable
+class NotificationTable
+class ChangeRequestTable
 
-%% Main domain table relationships
-Tables --> Tables : UserTable "1" --> "many" BookingTable
-Tables --> Tables : BookingTable "1" --> "many" PassengerTable
-Tables --> Tables : BookingTable "1" --> "many" BookingSegmentTable
-Tables --> Tables : BookingSegmentTable "many" --> "1" FlightTable
-Tables --> Tables : FlightTable "many" --> "1" AirportTable
-Tables --> Tables : FlightFareTable "many" --> "1" FlightTable
-Tables --> Tables : FlightFareTable "many" --> "1" FareClassTable
-Tables --> Tables : SeatTable "many" --> "1" FlightTable
-Tables --> Tables : SeatAssignmentTable "1" --> "1" PassengerTable
-Tables --> Tables : SeatAssignmentTable "1" --> "1" BookingSegmentTable
-Tables --> Tables : SeatAssignmentTable "many" --> "1" SeatTable
-Tables --> Tables : PaymentTable "1" --> "1" BookingTable
-Tables --> Tables : NotificationTable "many" --> "1" UserTable
-Tables --> Tables : ComplaintTable "many" --> "1" UserTable
-Tables --> Tables : ComplaintTable "many" --> "1" StaffTable
-Tables --> Tables : ChangeRequestTable "many" --> "1" UserTable
-Tables --> Tables : ChangeRequestTable "many" --> "1" BookingTable
-Tables --> Tables : ChangeRequestTable "many" --> "1" BookingSegmentTable
-Tables --> Tables : ChangeRequestTable "many" --> "1" FlightTable
-Tables --> Tables : ChangeRequestTable "many" --> "0..1" SeatTable
+UserTableAccess --> UserTable
+StaffTableAccess --> StaffTable
+AirportTableAccess --> AirportTable
+FlightTableAccess --> FlightTable
+FlightFareTableAccess --> FlightFareTable
+FareClassTableAccess --> FareClassTable
+BookingTableAccess --> BookingTable
+BookingSegmentTableAccess --> BookingSegmentTable
+PassengerTableAccess --> PassengerTable
+PaymentTableAccess --> PaymentTable
+SeatTableAccess --> SeatTable
+SeatAssignmentTableAccess --> SeatAssignmentTable
+NotificationTableAccess --> NotificationTable
+ComplaintTableAccess --> ComplaintTable
+
+%% =========================
+%% Main database relationships
+%% =========================
+
+UserTable "1" --> "many" BookingTable : owns
+BookingTable "1" --> "many" PassengerTable : contains
+BookingTable "1" --> "many" BookingSegmentTable : contains
+BookingTable "1" --> "1" PaymentTable : paid by
+
+BookingSegmentTable "many" --> "1" FlightTable : references
+BookingSegmentTable "many" --> "1" FlightFareTable : uses
+
+FlightFareTable "many" --> "1" FlightTable : for
+FlightFareTable "many" --> "1" FareClassTable : in class
+
+FlightTable "many" --> "1" AirportTable : origin
+FlightTable "many" --> "1" AirportTable : destination
+
+SeatTable "many" --> "1" FlightTable : belongs to
+SeatAssignmentTable "1" --> "1" PassengerTable : assigns
+SeatAssignmentTable "1" --> "1" BookingSegmentTable : for segment
+SeatAssignmentTable "many" --> "1" SeatTable : chosen seat
+
+NotificationTable "many" --> "1" UserTable : sent to
+ComplaintTable "many" --> "1" UserTable : created by
+ComplaintTable "many" --> "1" StaffTable : handled by
+
+ChangeRequestTable "many" --> "1" UserTable : requested by
+ChangeRequestTable "many" --> "1" BookingTable : for booking
+ChangeRequestTable "many" --> "1" BookingSegmentTable : for segment
+ChangeRequestTable "many" --> "0..1" SeatTable : requested seat
+ChangeRequestTable "many" --> "0..1" FlightTable : requested flight
