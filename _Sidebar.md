@@ -25,6 +25,7 @@
 - [Project Framework](Project-Framework)
 - [Database Design](Database-Design)
 - [Class Diagrams](Class-Diagrams)
+- [Coding Conventions](Coding-Conventions)
 
 ## Testing
 - [Testing Strategy](Testing-Strategy)
