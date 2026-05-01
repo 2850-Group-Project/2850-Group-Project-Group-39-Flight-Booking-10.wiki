@@ -290,10 +290,49 @@ change_request.requested_seat_id  → seat.seat_id
 - **Why it is needed:** We identified that allowing users to directly modify `booking` / `booking_segment` records from the user-facing My Bookings page would break the intended permission model. Booking changes (flight reassignment, seat reassignment) are operational actions that should remain staff-controlled.
 - **What it represents:** `change_request` stores a user-submitted amendment request linked to a specific booking and booking segment, capturing the user’s intended changes (flight and/or seat) without mutating the underlying booking data immediately.
 - **Key design points:**
-  - Each request has a unique `change_request_id` and is tied to ownership via `user_id`.
-  - The request references both the current booking context (`booking_id`, `booking_segment_id`, `current_flight_id`) and the desired target (`requested_flight_id`, `requested_seat_id`).
-  - A `status` column supports an approval workflow so staff can review and progress the request (e.g., `pending` → `approved/rejected` → `complete`), while users can also withdraw via `cancelled`.
-  - `created_at` / `updated_at` enable auditing and make it clear when a request was submitted or processed.
+    - Each request has a unique `change_request_id` and is tied to ownership via `user_id`.
+    - The request references both the current booking context (`booking_id`, `booking_segment_id`, `current_flight_id`) and the desired target (`requested_flight_id`, `requested_seat_id`).
+    - A `status` column supports an approval workflow so staff can review and progress the request (e.g., `pending` → `approved/rejected` → `complete`), while users can also withdraw via `cancelled`.
+    - `created_at` / `updated_at` enable auditing and make it clear when a request was submitted or processed.
 - **How it is used in the system:**
-  - User-side: a “Change” action creates a `change_request` record rather than editing bookings directly.
-  - Staff-side: the Notifications page lists `change_request` records, allows filtering by request id, and allows updating status (and deletion when appropriate).
+    - User-side: a “Change” action creates a `change_request` record rather than editing bookings directly.
+    - Staff-side: the Notifications page lists `change_request` records, allows filtering by request id, and allows updating status (and deletion when appropriate).
+
+---
+
+## New Addition - `user_points` + `points_transaction` (Loyalty Points)
+
+<img alt="user_points and points_transaction DB diagram" src="https://github.com/user-attachments/assets/4605ef34-1208-4345-8654-82c580155606" />
+
+### `points_transaction` (NEW)
+Column | Type | Constraints
+-- | -- | --
+points_transaction_id | integer | PRIMARY KEY
+user_id | integer | FK → user.user_id
+booking_id | integer | FK → booking.booking_id
+type | varchar(20) | NOT NULL
+points | integer | NOT NULL
+balance_after | integer | NOT NULL
+description | varchar(255) |  
+created_at | varchar(50) | NOT NULL
+
+### `user_points` (NEW)
+Column | Type | Constraints
+-- | -- | --
+user_points_id | integer | PRIMARY KEY
+user_id | integer | UNIQUE, FK → user.user_id
+balance | integer | NOT NULL, DEFAULT 0
+
+- **Why it is needed:** Loyalty points are important to the system as whole as well as being important to the user stories, that relate to users wanting bonuses - or some rewarding metric - for their travels. The points system (enabled by the `user_points` table) allows users to earn points based on the amount of money that they have spent on a ticket. The amount of points earned per pound can be increased by a custom `mile_earn_rate` found in the fare classes. These points can then be spent by users to earn a discount on future tickets. In cases where multiple users might be using the same booking account, it is important to track how these points are being spent, thus the necessity for the `points_transaction` table. Both tables are directly linked to the user and the bookings.
+- **What it represents:** `user_points` stores the currently accumulated points earned by the users through purchases of booking tickets. `points_transaction` acts records each points transaction.
+- **Key design points:** 
+    - `user_points` is the main access point for all points related queries.
+    - `points_transaction` provides audit of all changes to user points.
+    - `type` tells us what happened to the points.
+- **How it is used in the system:**
+    - When a booking is complete, users are rewarded points per pound spent.
+    - When points are redeemed at the payment page, a discount is applied to the final price.
+    - User profile displays current point balance, as well as point transaction history.
+    - All these work together to provide an incentive for the users to remain on our site.
+
+
