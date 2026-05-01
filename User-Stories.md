@@ -95,7 +95,7 @@ So that I can manage changes to my travel plans.
 - Seat availability freed to be taken up by other passenger tickets.
 - User has to confirm cancellation before cancelling. 
 
-## US9 - View Loyalty Points
+## US8 - View Loyalty Points
 
 As a user,
 I want to view my loyalty points balance and transaction history,
