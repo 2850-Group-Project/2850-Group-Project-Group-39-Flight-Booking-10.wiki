@@ -433,3 +433,309 @@ Helpers and data classes must:
 private data class SeatLayout(...)
 
 ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Pebble Template Conventions
+
+## File and Package Structure
+
+### Location
+
+All Pebble templates live in the same directory:
+
+```
+
+src/main/resources/templates/
+
+```
+
+Do not create sub-directories. Keep all templates flat for simplicity.
+
+### File Naming
+
+File naming should always follow the following structure:
+
+```
+
+{feature_name}.peb - home.peb
+
+```
+
+Rules:
+- Use `snake_case` for all file names
+- One template per page/feature
+- Never combine multiple pages into one template
+
+## Document Structure
+
+Every template must follow this structure, in order:
+
+```
+
+1. <!DOCTYPE html>
+2. <html lang="en">
+3. <head>   — meta, CSS links, title
+4. <body>
+   a. <nav>
+   b. <main>
+   c. <footer>
+   d. <script> tags
+
+```
+
+### Head
+
+Always include charset and viewport meta tags first, then CSS links, then title.
+
+```html
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="/static/css/Home.css">
+  <link rel="stylesheet" href="/static/css/FeatureName.css">
+
+  <title>SkyFlow - Page Title</title>
+</head>
+
+```
+
+- Load `Home.css` first - it provides the global base styles including nav, footer, buttons, and typography
+- Load feature-specific CSS after
+- Title format for main entry pages: `SkyFlow - {Page Name}`
+
+### Nav
+
+Every page should include the standard nav.
+
+```html
+
+<nav>
+  <a href="/home" class="brand">
+    <div class="brand-badge">✈️</div>
+    <span class="brand-title">SkyFlow</span>
+  </a>
+  <div class="nav-right">
+    <a href="#" class="btn-ghost" data-large-font-toggle>Large Font</a>
+    <a href="/profile/bookings" class="btn-ghost">My Bookings</a>
+    <a href="/profile" class="btn-primary">My Account</a>
+  </div>
+</nav>
+
+```
+
+- The brand link on the home page should point to `/` instead of `/home`
+- The large font button can be removed when deemed suitable
+
+### Main
+
+All page content must be wrapped in `<main>`.
+
+```html
+
+<main>
+  <section class="...">
+    ...
+  </section>
+</main>
+
+```
+
+- Use `<section>` elements to divide content areas
+- Give each section a descriptive class name matching its purpose
+
+### Footer
+
+Every page should include the standard footer where necessary.
+
+```html
+
+<footer>
+  <span>© 2026 SkyBook. All rights reserved</span>
+  <div class="footer-links">
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="/help">Help</a>
+    <a href="/complaints">Complaints</a>
+  </div>
+</footer>
+
+```
+
+### Scripts
+
+Place all `<script>` tags at the bottom of `<body>`, after the footer.
+
+```html
+
+  <script src="/static/javascript/FeatureName.js"></script>
+  <script src="/static/javascript/Large_Font.js"></script>
+</body>
+
+```
+
+- Inline `<script>` blocks are allowed for small page-specific logic (e.g. toggling UI state)
+
+
+## Pebble Templating
+
+### Variable Syntax
+
+Use `{{ }}` for outputting variables.
+
+```html
+
+<h1>Welcome, {{ userSession.firstName }}</h1>
+
+```
+
+### Conditionals
+
+Use `{% if %}` for conditional rendering. Always close with `{% endif %}`.
+
+```html
+
+{% if bookingSession.search.tripType == "return" %}
+  <span>⇄</span>
+{% else %}
+  <span>→</span>
+{% endif %}
+
+```
+
+### Loops
+
+Use `{% for %}` for iteration. Always close with `{% endfor %}`.
+
+```html
+
+{% for flight in flights %}
+  <div>{{ flight.origin }}</div>
+{% endfor %}
+
+```
+
+### Standard Model Keys
+
+These keys are passed from routes and should be referenced consistently:
+
+```
+
+userSession    - UserSession object
+bookingSession - BookingSession object
+success        - "true" / "false" string
+error          - error key string e.g. "missing_fields"
+data           - List<T>
+
+```
+
+## Forms
+
+### Method and Action
+
+Always declare `method` and `action` explicitly.
+
+```html
+
+<form method="POST" action="/payment" class="payment-form">
+
+```
+
+- Use `GET` for search/filter forms
+- Use `POST` for all data submission forms
+
+### Accessibility
+
+All interactive elements must include `aria-label` attributes for accessibility.
+
+```html
+
+<button type="button" aria-label="Decrease adults">-</button>
+<input type="text" aria-label="Card number" name="cardNumber" />
+
+```
+
+### Hidden Inputs
+
+Use hidden inputs to carry state that is not directly entered by the user.
+
+```html
+
+<input type="hidden" name="trip_type" id="tripType" value="return" />
+
+```
+
+Always comment hidden inputs to explain why they exist:
+
+```html
+
+<!-- HIDDEN: INPUTS SUBMITTED WITH FORM -->
+<input type="hidden" name="adults" id="adultsInput" value="1" />
+
+```
+
+## Comments
+
+Use HTML comments to label major sections. Keep them short and uppercase.
+
+```html
+
+<!-- NAV -->
+<!-- HERO -->
+<!-- SEARCH CARD -->
+<!-- FOOTER -->
+
+```
+
+DO NOT leave TODO comments in templates.
+
+## CSS Classes
+
+Use the shared utility classes from `Home.css` wherever possible:
+
+```
+
+btn-primary     - primary action button
+btn-ghost       - secondary/outline button
+brand           - nav brand link
+field           - form field wrapper
+field-inner     - input container with border/background
+field-group     - grouped fields inside a card
+
+```
+
+Only introduce new classes in a feature-specific CSS file. Never add inline styles except for minor one-off adjustments that do not warrant a new class.
