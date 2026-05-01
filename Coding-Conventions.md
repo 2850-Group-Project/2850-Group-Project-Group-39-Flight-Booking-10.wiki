@@ -121,7 +121,38 @@ Comments should be descriptive.
 If adding a comment, seek to write _why_ and not _what_.
 DO NOT leave TODOs in the comments.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ***
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Kotlin Route Conventions
 
@@ -129,7 +160,7 @@ DO NOT leave TODOs in the comments.
 
 ### Package
 
-All route extension functions live in the same package so they can be imported and registered consistently:
+All route extension functions live in the same package so they can be imported from a single location via:
 
 ```
 
@@ -137,7 +168,7 @@ package com.flightbooking.routes
 
 ```
 
-Do not create sub-packages inside `routes`. Keep all route files flat for simplicity and discoverability.
+Do not create sub-packages inside routes. Keep all route files flat for simplicity.
 
 ### File Naming
 
@@ -149,45 +180,25 @@ File naming should always follow the following structure:
 
 ```
 
-Examples:
-
-```
-
-ComplaintsRoutes.kt
-BookingRoutes.kt
-AuthRoutes.kt
-
-```
-
 Rules:
 - One file per feature
 - Auth must always be isolated in `AuthRoutes.kt`
 - Never mix multiple features into one file
 
----
 
 ### Registration in Application.kt
 
-Every route file must be registered inside the central `routing {}` block.
-
-The order matters — more specific routes should come before broader ones.
+Every route file must be registered inside the central `routing {}` block in the `Application.kt` file.
 
 ```
 
 routing {
-authRoutes()
-homeRoutes()
-flightRoutes()
-bookingRoutes()
-seatSelectionRoutes()
-paymentRoutes()
-complaintsRoutes()
-profileRoutes()
+    authRoutes()
+    homeRoutes()
+    ...
 }
 
 ```
-
----
 
 ## Function Structure
 
@@ -198,22 +209,13 @@ Every route file must expose exactly one extension function on `Route`.
 ```
 
 fun Route.complaintsRoutes() {
-get("/complaints") { ... }
-post("/complaints/submit") { ... }
+    get("/complaints") { ... }
+    post("/complaints/submit") { ... }
 }
 
 ```
 
-Do NOT attach routes to `Application`.
-
-```
-
-❌ WRONG
-fun Application.complaintsRoutes() { ... }
-
-```
-
----
+DO NOT attach routes to `Application`. All routes should be in their specific feature routes file.
 
 ### KDoc Requirement
 
@@ -232,10 +234,6 @@ Every route function must include a KDoc block describing all endpoints.
 
 ```
 
-A developer should understand the full surface area of the file without opening handlers.
-
----
-
 ## Handler Order
 
 Handlers inside a route must follow this structure:
@@ -250,22 +248,6 @@ Handlers inside a route must follow this structure:
 
 ```
 
-Example:
-
-```
-
-GET  /profile/complaints
-GET  /complaints
-POST /complaints/submit
-POST /profile/bookings/change
-POST /profile/bookings/cancel
-
-```
-
-Related routes should remain adjacent.
-
----
-
 ## Session and Auth Guards
 
 ### Session Check First
@@ -276,31 +258,14 @@ Every protected handler must begin with a session check.
 
 val userSession = call.sessions.get<UserSession>()
 if (userSession == null) {
-call.respondRedirect("/login")
-return@get
+    call.respondRedirect("/login")
+    return@get
 }
 
 ```
 
-Nothing should execute before this — no parsing, no DB calls.
+This is essential for security. However, it is often better to use the functions provided by the `Utils.kt` file.
 
----
-
-### User Lookup
-
-If a full user object is required:
-
-```
-
-val user = UserTableAccess().findByEmail(userSession.userEmail)
-if (user == null) {
-call.respondRedirect("/login")
-return@get
-}
-
-```
-
----
 
 ## Parameter Parsing and Validation
 
@@ -314,27 +279,24 @@ val params = call.receiveParameters()
 val message = params["message"].orEmpty().trim()
 
 if (message.length < 2) {
-call.respondRedirect("/complaints?error=missing_fields")
-return@post
+    call.respondRedirect("/complaints?error=missing_fields")
+    return@post
 }
 
 ```
 
----
 
 ### Preferred Null Handling
 
 ```
 
-✅ Preferred
+// Preferred
 val value = params["field"].orEmpty().trim()
 
-❌ Avoid
+// Avoid
 val value = params["field"] ?: ""
 
 ```
-
----
 
 ### Validation Redirects
 
@@ -347,11 +309,8 @@ val value = params["field"] ?: ""
 
 ```
 
-Avoid human-readable messages in URLs.
 
----
-
-## Template Model (Pebble)
+## Pebble Templates Mapping (Models)
 
 ### Explicit Typing
 
@@ -360,14 +319,12 @@ Always declare the map type:
 ```
 
 mapOf<String, Any>(
-"userSession" to userSession,
-"success"     to "true",
-"error"       to ""
+    "userSession" to userSession,
+    "success"     to "true",
+    "error"       to ""
 )
 
 ```
-
----
 
 ### Boolean Handling
 
@@ -375,34 +332,33 @@ Pebble treats non-null values as truthy.
 
 ```
 
-✅ Correct
+// Correct
 "success" to if (success) "true" else "false"
 
-❌ Wrong
+// Wrong
 "success" to success
 
 ```
 
----
 
 ### Standard Keys
 
 ```
 
-userSession - UserSession
-success     - "true"/"false"
-error       - String
-data        - List<T>
+userSession    - UserSession
+bookingSession - BookingSession
+success        - "true"/"false"
+error          - String
+data           - List<T>
 
 ```
 
----
 
 ## Redirect Rules
 
-### PRG Pattern (MANDATORY)
+### Request Pattern
 
-All POST handlers must end with a redirect.
+POST handlers should end with a redirect as often as possible.
 
 ```
 
@@ -410,50 +366,39 @@ call.respondRedirect("/complaints?success=true")
 
 ```
 
-Never render directly after POST.
-
----
 
 ### Redirect Targets
 
 ```
 
-Success            → /page?success=true
-Validation failure → /form?error=key
-Auth failure       → /login
-Missing session    → source page
+Success                    - /page?success=true
+Validation failure         - /form?error=key
+Auth failure               - /login
+Missing booking session    - /home
 
 ```
 
----
 
 ## Database Access
 
 ### Use TableAccess Classes
 
-Routes must not contain raw Exposed transactions.
+Routes MUST NOT contain raw Exposed transactions where the corresponding functions are available in the TableAccess class. That is what the Kotlin DSL (Exposed) handles.
 
 ```
 
-✅ Correct
+// Preferred
 ComplaintTableAccess().findByUserId(user.id)
 
-❌ Wrong
+// NOT Preferred
 transaction {
-ComplaintTable.select { ... }
+    ComplaintTable.select { ... }
 }
 
 ```
 
----
-
-### Exception Rule
-
 Complex multi-table operations (e.g. seat selection) may use transactions if justified.
 
-Document why clearly in comments.
-
----
 
 ## Comments
 
@@ -467,148 +412,24 @@ Required for:
 
 ### Inline Comments
 
-Use sparingly:
+Use sparingly, explain _why_ and not _what_.
 
-```
-
-✅ Explain WHY
-❌ Do not explain WHAT
-
-```
-
-Bad:
-
-```
-
-// check session
-
-```
-
-Good:
-
-```
-
-// Pebble treats Boolean as truthy — convert to string
-
-```
-
----
-
-### Prohibited
+### DONT LEAVE THESE
 
 - TODO comments
 - println/debug logs
 - redundant comments
 
----
 
 ## Private Helpers
 
 Helpers and data classes must:
 
 - Be placed at the bottom of the file
-- Be marked `private`
+- Be marked `private` (otherwise they should be placed in the respective `modelskt` files for global access.
 
 ```
 
 private data class SeatLayout(...)
 
 ```
-
----
-
-## Full Template
-
-```
-
-package com.flightbooking.routes
-
-import io.ktor.server.routing.*
-import io.ktor.server.application.*
-import io.ktor.server.request.*
-import io.ktor.server.response.*
-import io.ktor.server.pebble.*
-import io.ktor.server.sessions.*
-import com.flightbooking.models.UserSession
-
-/**
-
-* <Feature> routes.
-*
-* GET  /<path>        — description
-* POST /<path>/submit — description
-  */
-  fun Route.<feature>Routes() {
-
-  get("/<path>") {
-  val userSession = call.sessions.get<UserSession>()
-  if (userSession == null) {
-  call.respondRedirect("/login")
-  return@get
-  }
-
-  ```
-   val success = call.request.queryParameters["success"] == "true"
-   val error   = call.request.queryParameters["error"].orEmpty()
-
-   call.respond(PebbleContent("<template>.peb", mapOf<String, Any>(
-       "userSession" to userSession,
-       "success"     to if (success) "true" else "false",
-       "error"       to error
-   )))
-  ```
-
-  }
-
-  post("/<path>/submit") {
-  val userSession = call.sessions.get<UserSession>()
-  if (userSession == null) {
-  call.respondRedirect("/login")
-  return@post
-  }
-
-  ```
-   val params = call.receiveParameters()
-   val field  = params["field"].orEmpty().trim()
-
-   if (field.isBlank()) {
-       call.respondRedirect("/<path>?error=missing_fields")
-       return@post
-   }
-
-   val user = UserTableAccess().findByEmail(userSession.userEmail)
-   if (user == null) {
-       call.respondRedirect("/login")
-       return@post
-   }
-
-   XTableAccess().createX(user.id, field)
-
-   call.respondRedirect("/<path>?success=true")
-  ```
-
-  }
-  }
-
-```
-
----
-
-## Pre-PR Checklist
-
-Before opening a PR, verify:
-
-- File is in `com.flightbooking.routes`
-- Uses `Route` extension function
-- KDoc lists all routes
-- Handlers follow correct order
-- Session check is first line in every handler
-- Parameters parsed before DB calls
-- Error keys use snake_case
-- POST uses redirect (PRG)
-- Template map is `mapOf<String, Any>`
-- Booleans passed as strings
-- No raw transactions (unless justified)
-- No debug output
-- No unused imports
-- Private helpers are at bottom
