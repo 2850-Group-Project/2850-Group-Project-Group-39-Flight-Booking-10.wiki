@@ -53,8 +53,7 @@ Cookies are now checked to be non-null at the top of every sensitive route handl
 ```kotlin
 
 private suspend fun handleGetPaymentConfirmation(call: ApplicationCall) {
-    val userSession = AuthService.requireUser(call) ?: return
-    val bookingSession = AuthService.requireBooking(call, requireSearch = true) ?: return
+    val userSession = call.session.get<UserSession>()
  
     // page only renders if both checks pass
     call.respond(
