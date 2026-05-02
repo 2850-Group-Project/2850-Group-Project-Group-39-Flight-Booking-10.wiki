@@ -1,6 +1,89 @@
 # Security Testing & Vulnerability Report
 
 
+
+
+
+
+
+# Vulnerability Report: Unauthenticated Page Access
+ 
+## Summary
+ 
+Prior to the introduction of cookie checking, all page routes were accessible without any authentication check. A user could navigate directly to any URL without having a valid cookie token.
+
+ 
+## Vulnerability
+ 
+Route handlers rendered pages regardless of cookie state. No session validation was performed before responding:
+ 
+```kotlin
+
+private suspend fun handleGetPaymentConfirmation(call: ApplicationCall) {
+    val airports = AirportTableAccess().getAll()
+ 
+    call.respond(
+        PebbleContent(
+            "payment-confirmation.peb",
+            mapOf("airports" to airports)
+        )
+    )
+}
+
+```
+ 
+Any user could visit `/payment/profile` (or other sensitive routes) directly in their browser with no cookie, no session, and no booking.
+ 
+**Affected pages included:**
+- Payment confirmation
+- Seat selection
+- Passenger details
+- Booking summary
+- Staff dashboard
+- Staff flight scheduling
+- Staff booking
+- Complaints pages
+
+
+
+## Fix
+ 
+Cookies are now checked to be non-null at the top of every sensitive route handler. If either check fails, the user is redirected:
+ 
+```kotlin
+
+private suspend fun handleGetPaymentConfirmation(call: ApplicationCall) {
+    val userSession = AuthService.requireUser(call) ?: return
+    val bookingSession = AuthService.requireBooking(call, requireSearch = true) ?: return
+ 
+    // page only renders if both checks pass
+    call.respond(
+        PebbleContent(
+            "payment-confirmation.peb",
+            mapOf(
+                "userSession" to userSession,
+            )
+        )
+    )
+}
+
+```
+
+## New Conventions
+ 
+- Every route handler that serves a sensitive page must begin with the appropriate non-null cookie checks before any other protected logic:
+- No sensitive page should ever call `call.respond` or `PebbleContent` before authentication has been confirmed.
+
+
+
+
+
+
+
+
+
+
+
 ## 1. Session Validation
  
 ### Vulnerability
