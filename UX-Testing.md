@@ -98,7 +98,9 @@ Based on the findings above, the following changes were made to the interface.
 
 **Change:** The seat assignment panel has been made sticky, so that it remains visible at the top of the viewport as the user scrolls. This ensures that seat selections and reset controls are always accessible regardless of scroll position.
 
-IMAGE: NEED TO INSERT IMAGES OF BEFORE AND AFTER HERE
+<img alt="Screenshot 2026-05-04 130318" src="https://github.com/user-attachments/assets/20187fcd-b09f-4e78-a195-132290b11a17" />
+
+<img alt="Screenshot 2026-05-04 130334" src="https://github.com/user-attachments/assets/3c4b6319-afc2-4012-86f7-42f7d4d2b263" />
 
 **Impact:** Users no longer need to scroll to verify or reset their seat selection, reducing friction and eliminating the confusion observed during testing.
 
