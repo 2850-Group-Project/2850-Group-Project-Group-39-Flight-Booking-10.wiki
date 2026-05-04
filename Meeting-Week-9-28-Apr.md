@@ -48,7 +48,7 @@
 - Implement CICD tool to run ktlint and detekt checks for every pull request (after resolving current errors)
 - Start making poster for submission
 
---
+---
 
 ## 5. Next Meeting
 
