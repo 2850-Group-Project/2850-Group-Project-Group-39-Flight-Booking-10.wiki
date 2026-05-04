@@ -1,6 +1,6 @@
 # UI Evaluation Report
  
-## Overview
+## Overview: END-TO-END EXPERIENCE
  
 A user interface and usability test was conducted to evaluate the end-to-end flight booking experience. The test focused on three commonly performed user tasks: booking a flight, reviewing a booking, and cancelling a booking. Findings were used to directly inform improvements to the interface.
 
@@ -137,3 +137,81 @@ Based on the findings above, the following changes were made to the interface.
 | My Bookings | Booking cancellation displays all rows | Medium | FIXED: cancellations remove all passengers from that card |
 
 Overall the usability test demonstrated that the core booking flow is intuitive and well-received. The 3 issues identified were both minor, localised, and have been FIXED.
+
+
+
+
+
+## Overview: SUBMITTING-COMPLAINTS
+
+A user interface and usability test was conducted to evaluate the support experience. The test focused on a commonly performed user task: seeking support after a booking issue. Findings were used to directly inform improvements to the interface.
+
+
+## Test Setup
+
+### Tasks
+
+Participants were asked to complete the following task:
+
+1. Seek support from the website after receiving a booking confirmation but experiencing an issue
+
+
+### Pre-Test Conditions
+
+Before the session began, the following was confirmed with the participant:
+
+- Consent was obtained for participation in the test
+- The participant was made aware that they may request the removal of their data at any time by contacting [zfxf6456@leeds.ac.uk](mailto:zfxf6456@leeds.ac.uk)
+- The task was explained and understood
+- The participant confirmed that they possessed no impairments that might affect their ability to complete the task
+
+### Practical Setup
+
+- The participant began the session already logged in
+- The user profile contained pre-existing bookings to simulate a realistic account state
+
+
+## Results
+
+### Task 1: Seek Support
+
+**Outcome: Completed successfully**
+
+The participant was able to submit a message to contact staff without assistance.
+
+**Issue identified: Terminology (“Complaints”)**
+
+The participant expressed dissatisfaction with the use of the term **Complaints** for the support section. They stated that the wording felt inappropriate, as they were not making a complaint but simply seeking help with an issue.
+
+
+## Changes Implemented
+
+Based on the findings above, the following changes were made to the interface.
+
+
+### 1. Support Page: Terminology Update
+
+**Issue:** The term **Complaints** made the participant feel uncomfortable when attempting to seek help.
+
+**Change:** The **Complaints** page has been renamed to **Support**.
+
+**Impact:** The updated terminology better reflects user intent and creates a more approachable experience when seeking help.
+
+
+### 2. Footer: Terminology Update
+
+**Issue:** The footer also used the term **Complaints**, reinforcing the same issue.
+
+**Change:** All instances of **Complaints** in the footer have been renamed to **Support**.
+
+**Impact:** Consistent terminology across the interface improves clarity and user comfort when navigating to support options.
+
+
+## Summary
+
+| Area | Issue | Severity | Status |
+|---|---|---|---|
+| Support page | Use of “Complaints” terminology | Low | PENDING: renamed to “Support” |
+| Footer | Use of “Complaints” terminology | Low | PENDING: renamed to “Support” |
+
+Overall the usability test demonstrated that the support flow is functional and intuitive. The issue identified was minor and are PENDING to be implemented.
