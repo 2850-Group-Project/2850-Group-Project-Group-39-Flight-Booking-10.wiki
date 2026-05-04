@@ -739,7 +739,7 @@ Application
   └─ calls ──────> DBFactory.init()
  
 DBFactory
-  └─ creates ────> all *Table objects
+  └─ creates ────> all Table objects
  
 Route modules
   └─ call ───────> AuthService / StaffAuthService
