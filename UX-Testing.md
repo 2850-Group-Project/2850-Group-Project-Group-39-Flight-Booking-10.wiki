@@ -193,7 +193,7 @@ Based on the findings above, the following changes were made to the interface.
 
 **Issue:** The term **Complaints** made the participant feel uncomfortable when attempting to seek help.
 
-**Change:** The **Complaints** page has been renamed to **Support**.
+**Change:** The **Complaints** page has been renamed to **Help**.
 
 **Impact:** The updated terminology better reflects user intent and creates a more approachable experience when seeking help.
 
@@ -202,7 +202,7 @@ Based on the findings above, the following changes were made to the interface.
 
 **Issue:** The footer also used the term **Complaints**, reinforcing the same issue.
 
-**Change:** All instances of **Complaints** in the footer have been renamed to **Support**.
+**Change:** All instances of **Complaints** in the footer have been renamed to **Help**.
 
 **Impact:** Consistent terminology across the interface improves clarity and user comfort when navigating to support options.
 
@@ -211,7 +211,7 @@ Based on the findings above, the following changes were made to the interface.
 
 | Area | Issue | Severity | Status |
 |---|---|---|---|
-| Support page | Use of “Complaints” terminology | Low | PENDING: renamed to “Support” |
-| Footer | Use of “Complaints” terminology | Low | PENDING: renamed to “Support” |
+| Support page | Use of “Complaints” terminology | Low | PENDING: renamed to “Help” |
+| Footer | Use of “Complaints” terminology | Low | PENDING: renamed to “Help” |
 
 Overall the usability test demonstrated that the support flow is functional and intuitive. The issue identified was minor and are PENDING to be implemented.
