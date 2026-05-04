@@ -112,7 +112,7 @@ Based on the findings above, the following changes were made to the interface.
 
 **Change:** Booking cards have been updated so that the **origin → destination route** is displayed as the card title, with the booking reference demoted to a secondary detail. This makes it significantly faster for users to identify the booking they are looking for at a glance.
 
-IMAGE: BEFORE AND AFTER OF CARD TITLE CHANGES
+<img alt="Screenshot 2026-05-04 131407" src="https://github.com/user-attachments/assets/0f943c27-dc6e-43ec-b782-ace7fa7b119f" />
 
 **Impact:** Users can immediately identify their bookings by route rather than having to cross-reference a reference number, reducing cognitive load and the momentary confusion observed during testing.
 
