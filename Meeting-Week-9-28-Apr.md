@@ -55,5 +55,5 @@
 TBC
 
 **Focus:**
-- Discuss progress, poster contents
-- Discuss plan for demo, and final repository submission
+- Discuss progress, poster contents, final repository submission
+- Discuss plan for demo, and creation of test data/accounts for the demo
