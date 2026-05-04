@@ -141,6 +141,10 @@ Overall the usability test demonstrated that the core booking flow is intuitive 
 
 
 
+<br><br><br><br><br><br>
+
+
+
 
 ## Overview: SUBMITTING-COMPLAINTS
 
@@ -178,6 +182,10 @@ Before the session began, the following was confirmed with the participant:
 **Outcome: Completed successfully**
 
 The participant was able to submit a message to contact staff without assistance.
+
+<img alt="Screenshot 2026-05-04 144346" src="https://github.com/user-attachments/assets/57a925dd-23a1-45f4-aecc-c46a3c1673dc" />
+<img alt="Screenshot 2026-05-04 144357" src="https://github.com/user-attachments/assets/1b09beb1-fac1-4d0e-a268-e56f1ed6ba62" />
+
 
 **Issue identified: Terminology (“Complaints”)**
 
