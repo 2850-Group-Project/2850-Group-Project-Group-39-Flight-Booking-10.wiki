@@ -70,6 +70,8 @@ The system is organized into six architectural layers. Each layer has a distinct
  
 ### How Layers Interact With Each Other
  
+---
+ 
 | From | To | Mechanism |
 |---|---|---|
 | Routes | Services | Direct function calls |
@@ -86,7 +88,9 @@ The system is organized into six architectural layers. Each layer has a distinct
  
 
 ## Individual Class Descriptions
-
+ 
+---
+ 
 ### Infrastructure
 
 #### `Application` (entry point for system)
@@ -132,7 +136,9 @@ Thin wrapper over jBCrypt.
 
  
 ### Routing Layer
-
+ 
+---
+ 
 Each route module is a Kotlin extension function on `Route`. They handle HTTP request parsing, session validation, and Pebble template rendering/JSON responses.
 
  
@@ -272,8 +278,9 @@ Staff views for change requests and notifications.
 
 
 ### 2.3 Service Logic
-
-
+ 
+---
+ 
 #### `AuthService` (object)
 
 Encapsulates user registration, login, and session guards.
@@ -343,7 +350,9 @@ Bulk-imports flight data from the AviationStack API.
 
 
 ### Data Access
-
+ 
+---
+ 
 All access classes follow a consistent pattern (_defined in the coding conventions file_). Common functions shared across most classes are as follows:
  
 | Member | Description |
@@ -403,6 +412,8 @@ The following classes expose only the common interface described above, performi
 
  
 ### Database Schema
+ 
+---
  
 All table objects extend Exposed's `Table` and are defined in `Tables.kt`. Each object maps directly to one SQL table (_more details available in the database design file_).
  
@@ -718,6 +729,8 @@ These are deserialised from AviationStack JSON responses.
 
  
 ## Relationship Summary
+ 
+---
  
 ```
 
