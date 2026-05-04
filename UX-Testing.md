@@ -134,6 +134,6 @@ Based on the findings above, the following changes were made to the interface.
 |---|---|---|---|
 | Seat selection | Reset button required scrolling to find | Medium | FIXED: panel is now sticky |
 | My Bookings | Booking reference used as card title | Low | FIXED: route now used as title |
-| My Bookings | Booking cancellation displays all rows | Medium | PENDING: cancellations show all rows in one card |
+| My Bookings | Booking cancellation displays all rows | Medium | FIXED: cancellations remove all passengers from that card |
 
-Overall the usability test demonstrated that the core booking flow is intuitive and well-received. The 3 issues identified were both minor, localised, and are PENDING to be resolved.
+Overall the usability test demonstrated that the core booking flow is intuitive and well-received. The 3 issues identified were both minor, localised, and have been FIXED.
