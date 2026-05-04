@@ -205,6 +205,9 @@ Based on the findings above, the following changes were made to the interface.
 
 **Impact:** The updated terminology better reflects user intent and creates a more approachable experience when seeking help.
 
+<img alt="Screenshot 2026-05-04 150848" src="https://github.com/user-attachments/assets/b517a4b1-2b3e-46df-b29d-c038634a9d06" />
+
+
 
 ### 2. Footer: Terminology Update
 
@@ -214,6 +217,7 @@ Based on the findings above, the following changes were made to the interface.
 
 **Impact:** Consistent terminology across the interface improves clarity and user comfort when navigating to support options.
 
+<img alt="Screenshot 2026-05-04 150814" src="https://github.com/user-attachments/assets/4b91935f-a9f4-4145-b76a-9b3eaa820569" />
 
 ## Summary
 
