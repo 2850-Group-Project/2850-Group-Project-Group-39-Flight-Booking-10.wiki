@@ -32,7 +32,7 @@ The system is organized into six architectural layers. Each layer has a distinct
 │   FareClassTableAccess   FlightFareTableAccess   PointsTableAccess  │
 └────────────────────────┬────────────────────────────────────────────┘
                          │ queries via Exposed 
-┌────────────────────────▼────────────────────────────────────────┐
+┌────────────────────────V────────────────────────────────────────┐
 │                   DATABASE TABLES                               │
 │   AirportTable   FlightTable   FareClassTable   FlightFareTable │
 │   UserTable   BookingTable   PaymentTable   PassengerTable      │
@@ -41,7 +41,7 @@ The system is organized into six architectural layers. Each layer has a distinct
 │   ChangeRequestTable   UserPointsTable   PointsTransactionTable │
 └────────────────────────┬────────────────────────────────────────┘
                          │ maps rows to
-┌────────────────────────▼────────────────────────────────────────┐
+┌────────────────────────V────────────────────────────────────────┐
 │                      DATABASE MODELS                            │
 │   User   Airport   Flight   FlightFare   FareClass              │
 │   Booking   BookingSegment   Passenger   Payment                │
