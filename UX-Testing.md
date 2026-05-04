@@ -123,7 +123,9 @@ Based on the findings above, the following changes were made to the interface.
 
 **Change:** Booking cards that have been cancelled have been updated such that they display both of the booking segments to be cancelled on the booking. Perhaps it would be beneficial if the system also included some way to selectively cancelled booking segments from bookings, rather than cancelling the whole booking.
 
-IMAGE: INSERT CHANGES MADE TO CANCELLATION
+
+<img alt="Screenshot 2026-05-04 134833" src="https://github.com/user-attachments/assets/9b4aced2-75df-42ef-95b0-48cde98b2224" />
+<img alt="Screenshot 2026-05-04 134850" src="https://github.com/user-attachments/assets/7a8ec5f3-4293-4e52-ad33-9fb7dc1282e2" />
 
 
 ## Summary
