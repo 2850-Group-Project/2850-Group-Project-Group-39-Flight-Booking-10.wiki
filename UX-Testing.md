@@ -1,0 +1,135 @@
+# UI Evaluation Report
+ 
+## Overview
+ 
+A user interface and usability test was conducted to evaluate the end-to-end flight booking experience. The test focused on three commonly performed user tasks: booking a flight, reviewing a booking, and cancelling a booking. Findings were used to directly inform improvements to the interface.
+
+
+## Test Setup
+
+### Tasks
+
+Participants were asked to complete the following tasks in order:
+
+1. Book a one-way flight for 2 passengers from London to New York on 12 August 2026
+2. Check that the booking had been recorded
+3. Cancel their most recent booking
+
+
+### Pre-Test Conditions
+
+Before the session began, the following was confirmed with the participant:
+
+- Consent was obtained for participation in the test
+- The participant was made aware that they may request the removal of their data at any time by contacting [zfxf6456@leeds.ac.uk](mailto:zfxf6456@leeds.ac.uk)
+- All three tasks were explained and understood
+- The participant confirmed that they possessed no impairments that might affect their ability to complete the tasks
+
+### Practical Setup
+
+- The participant began the session already logged in
+- The user profile contained pre-existing bookings to simulate a realistic account state
+
+
+## Results
+
+### Task 1: Booking a One-Way Flight
+
+**Outcome: Completed successfully**
+
+<img alt="Screenshot 2026-05-04 123607" src="https://github.com/user-attachments/assets/64d112b4-a4f0-4d67-b35d-d970deacbff7" />
+
+The participant moved through most of the booking flow without difficulty:
+
+- **Flight search**: The autocomplete for origin and destination was found to be intuitive and required no assistance
+- **Flight selection**: Identifying the correct flight by date was straightforward
+- **Passenger details**: Entering passenger information presented no issues
+- **Payment**: Entering card details and applying a points discount was described as intuitive; the participant specifically noted that the prominently displayed total price was a helpful detail
+- **Confirmation**: The booking confirmation page was found to be clear and informative
+
+**Issue identified: Seat selection:**
+
+The participant encountered confusion during seat selection. After selecting seats (which were visually highlighted to confirm selection), the participant attempted to click a different seat expecting it to reassign. Repeated clicks produced no result, leading to visible confusion.
+
+The participant asked aloud: *"How do I reset the seats?"*
+
+Without assistance, the participant spent approximately 5 seconds scrolling the page before locating the **Reset All Seats** button at the top. Once found, they reset their selection and completed the task without further difficulty.
+
+<img alt="Screenshot 2026-05-04 123808" src="https://github.com/user-attachments/assets/9eb61724-54b8-40d3-8db5-8e089ec8ed87" />
+
+
+### Task 2: Check the Booking
+
+**Outcome: Completed successfully**
+
+<img alt="Screenshot 2026-05-04 124033" src="https://github.com/user-attachments/assets/65adc90e-f404-4a2d-a52a-79eb4c39183e" />
+
+The participant navigated to their bookings without hesitation, clicking the **My Bookings** button directly from the booking confirmation page (demonstrating that the button placement was effective).
+
+Upon reaching the bookings page, the participant appeared lost before reading the booking status in detail and confirming that the booking was present and confirmed.
+
+
+
+### Task 3: Cancel the Most Recent Booking
+
+**Outcome: Completed successfully**
+
+<img alt="Screenshot 2026-05-04 124441" src="https://github.com/user-attachments/assets/99c77f7a-7997-4efb-b771-0e19f9670dee" />
+
+The participant completed the cancellation flow with only a single incident:
+
+- The cancel button was located and clicked quickly
+- The participant paused to read the confirmation prompt before proceeding (suggesting the confirmation step was appropriately visible and not intrusive)
+- Upon cancellation, the participant responded positively to the booking remaining visible on the page with a **Cancelled** status, rather than being removed entirely
+
+**Issue identified: Booking Cancellation Display:**
+
+The participant appeared confused when the booking was cancelled. It appeared as though the double booking had not been cancelled properly, since only 1 single cancellation appeared at the top of the page.
+
+
+## Changes Implemented
+
+Based on the findings above, the following changes were made to the interface.
+
+
+### 1. Seat Selection: Sticky Assignment Panel
+
+**Issue:** The participant had to scroll back to the top of the page to locate the Reset All Seats button, causing confusion and interrupting the flow of the task.
+
+**Change:** The seat assignment panel has been made sticky, so that it remains visible at the top of the viewport as the user scrolls. This ensures that seat selections and reset controls are always accessible regardless of scroll position.
+
+IMAGE: NEED TO INSERT IMAGES OF BEFORE AND AFTER HERE
+
+**Impact:** Users no longer need to scroll to verify or reset their seat selection, reducing friction and eliminating the confusion observed during testing.
+
+
+
+### 2. My Bookings: Improved Booking Card Layout
+
+**Issue:** The participant appeared momentarily uncertain when first viewing the bookings page. The booking reference number was displayed as the primary heading of each card, which is not immediately meaningful to a user scanning for their trip.
+
+**Change:** Booking cards have been updated so that the **origin → destination route** is displayed as the card title, with the booking reference demoted to a secondary detail. This makes it significantly faster for users to identify the booking they are looking for at a glance.
+
+IMAGE: BEFORE AND AFTER OF CARD TITLE CHANGES
+
+**Impact:** Users can immediately identify their bookings by route rather than having to cross-reference a reference number, reducing cognitive load and the momentary confusion observed during testing.
+
+
+### 3. My Bookings: Improved Cancellation Layout
+
+**Issue:** The participant clicked to cancel the booking which appeared to only return a single row that was cancelled from the booking (i.e, only 1 passenger was cancelled).
+
+**Change:** Booking cards that have been cancelled have been updated such that they display both of the booking segments to be cancelled on the booking. Perhaps it would be beneficial if the system also included some way to selectively cancelled booking segments from bookings, rather than cancelling the whole booking.
+
+IMAGE: INSERT CHANGES MADE TO CANCELLATION
+
+
+## Summary
+
+| Area | Issue | Severity | Status |
+|---|---|---|---|
+| Seat selection | Reset button required scrolling to find | Medium | PENDING: panel is now sticky |
+| My Bookings | Booking reference used as card title | Low | PENDING: route now used as title |
+| My Bookings | Booking cancellation displays all rows | Medium | PENDING: cancellations show all rows in one card |
+
+Overall the usability test demonstrated that the core booking flow is intuitive and well-received. The 3 issues identified were both minor, localised, and are PENDING to be resolved.
