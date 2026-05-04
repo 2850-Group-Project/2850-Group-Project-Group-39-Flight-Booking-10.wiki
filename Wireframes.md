@@ -497,3 +497,225 @@
   - the seat code exists for that flight
   - the seat is still `available`
 - Redirects forward to **"/flights/payment"** carrying the chosen `seatCode` as a query param (or equivalent handoff mechanism in the current flow).
+
+## First Iteration - Flight Search Results Page Focus
+
+#### Flight Search Results Page
+
+- Implemented a dedicated **Choose Your Flight** results page after the user submits the landing page search form.
+- The page shows a search summary at the top, including origin/destination, trip type, travel dates, and passenger count.
+- Results are split into carousel-style sections:
+  - **Outbound flights**
+  - **Return flights** only when `tripType == "return"`
+- Each flight card displays departure/arrival time, airport codes, duration, flight number, status, and cheapest fare price.
+- Selecting a flight posts to `/flights/select`, highlights the selected card, and reveals the continue button only when the required leg(s) have been selected.
+
+#### Flight Search Results - Routes
+
+**GET "/flights/search"**: Requires `UserSession`, reads search query params, queries flights around the selected date(s), and renders `flight_search.peb`.
+
+**POST "/flights/select"**: Receives `flightId`, `fareId`, and `leg`, then stores the selected outbound/return flight in `BookingSession`.
+
+**GET "/airports/search"**: Returns airport suggestions as JSON for the landing page autocomplete.
+
+
+## First Iteration - Passenger Details Page Focus
+
+#### Passenger Details Page
+
+- Added a dedicated **Passenger Details** page between flight selection and seat selection.
+- Passenger forms are generated dynamically from `BookingSession.search` counts for adults, children, and infants.
+- Each passenger is shown in a separate card with fields for identity and travel document details.
+- Submitting the form saves passenger rows linked to the current booking id.
+
+#### Passenger Details - Routes
+
+**GET "/flights/passengers"**: Requires `UserSession` and a booking session with search data, builds passenger form models, and renders `flight_passengers.peb`.
+
+**POST "/flights/passengers/submit"**: Reads indexed passenger form fields, inserts records into `PassengerTable`, and redirects to **"/flights/seats"**.
+
+
+## First Iteration - Payment Page Focus
+
+#### Payment Page
+
+- Implemented a dedicated **Payment Details** page after seat selection.
+- Displays the booking summary and calculated total price.
+- Collects card number, expiry, and CVV.
+- Keeps booking-flow navigation links such as Back to passengers, My Bookings, and My Account.
+
+#### Payment - Routes
+
+**GET "/payment"**: Requires `UserSession` and `BookingSession`, calculates booking total and point redemption data, then renders `payment.peb`.
+
+**POST "/payment"**: Creates a payment record, updates booking session total, creates/updates the booking, awards loyalty points, and redirects to **"/confirmation"**.
+
+
+## Second Iteration - Loyalty Points Redemption (Payment Page)
+
+#### Payment Page Update
+
+- Added a **Redeem Points** section to the payment page.
+- Displays user point balance and maximum available discount.
+- Added a toggle button that updates the hidden `pointsToRedeem` input and recalculates the displayed total.
+- Backend applies the points discount during payment submission.
+
+#### Payment Routes - Updated
+
+**GET "/payment"**: Now loads `pointsAvailable` and `maxDiscount`.
+
+**POST "/payment"**: Now supports `pointsToRedeem` and subtracts the redeemed discount from the final paid amount.
+
+
+## First Iteration - Booking Confirmation Page Focus
+
+#### Confirmation Page
+
+- Implemented a dedicated **Booking Confirmed** page after successful payment.
+- Displays booking id, trip type, passenger count, outbound flight details, fare id, and final ticket price.
+- If the booking has a return leg, return flight details are displayed conditionally.
+- Displays loyalty points earned.
+- Provides navigation to **View Booking** and **Back to home**.
+
+#### Confirmation - Routes
+
+**GET "/confirmation"**: Requires `UserSession` and `BookingSession`, calculates points earned, and renders `confirmation.peb`.
+
+
+## First Iteration - Complaints / Support Page Focus
+
+#### Complaint Submission Page
+
+- Implemented a customer-facing **Submit a Complaint** page.
+- Form includes complaint category, message textarea, and live character counter.
+- Supports success and error flash messages through query parameters.
+- Page is protected so only logged-in users can submit complaints.
+
+#### Complaint Submission - Routes
+
+**GET "/complaints"**: Requires `UserSession` and renders `complaints.peb`.
+
+**POST "/complaints/submit"**: Reads `type` and `message`, validates the message, resolves the current user, inserts a complaint row, and redirects with success/error query params.
+
+
+## First Iteration - Profile Complaints Page Focus
+
+#### My Complaints Page
+
+- Added a dedicated **My Complaints** page for tracking submitted support complaints.
+- Lists complaint id, type, status, created timestamp, and message body.
+- Shows an empty state when the user has not submitted complaints.
+- Includes a **New Complaint** button linking back to `/complaints`.
+
+#### My Complaints - Routes
+
+**GET "/profile/complaints"**: Requires `UserSession`, loads complaints for the current user, and renders `profile_complaints.peb`.
+
+
+## First Iteration - 404 / Not Found Page Focus
+
+#### 404 Page
+
+- Implemented a shared **404 Not Found** page.
+- Keeps the standard SkyFlow navigation and footer.
+- Provides quick actions to return home or view bookings.
+- Used by direct `/404` access and invalid/unavailable page redirects.
+
+#### 404 - Routes
+
+**GET "/404"**: Renders `404.peb` with HTTP 404 status.
+
+**Unknown routes**: Should render the shared 404 template with HTTP 404 status.
+
+**GET "/profile/notifications"**: Placeholder route that redirects to **"/404"**.
+
+
+## Second Iteration - Seat Selection Multi-Passenger Assignment Update
+
+#### Seat Selection Page Update
+
+- Updated seat selection from a single-seat flow into a **multi-passenger seat assignment** flow.
+- Loads passengers linked to the current booking and assigns seats in sequence.
+- Added passenger list, seat legend, status bar, selected seat summary, and reset button.
+- Continue button is disabled until every passenger has a selected seat.
+- Seat selections are stored as `{ passengerId: seatCode }` and submitted through hidden input `selectedSeats`.
+- Seat buttons now expose the actual seat code to screen readers using `aria-label="{{ s.code }}"`.
+
+#### Seat Selection Routes - Updated
+
+**GET "/flights/seats"**: Loads passengers, selected flight, and generated seat map, then renders `seat_selection.peb`.
+
+**POST "/flights/seats"**: Parses `selectedSeats`, validates selected seats, creates booking segment/seat assignments, and redirects to **"/payment?ok=Seats assigned successfully"**.
+
+
+## Second Iteration - My Bookings Cancel/Delete Behaviour Update
+
+#### My Bookings Page Update
+
+- Updated **My Bookings** with different actions based on booking status.
+- Active bookings can be cancelled through a confirmation modal.
+- Cancelled bookings can be deleted through a separate confirmation modal.
+- Destructive actions now require explicit confirmation.
+- Repeated action buttons include contextual screen-reader labels using booking references.
+
+#### My Bookings Routes - Updated
+
+**POST "/profile/bookings/cancel"**: Verifies ownership, frees assigned seats, deletes seat assignments, marks the booking as cancelled, and redirects to **"/profile/bookings"**.
+
+**POST "/profile/bookings/delete"**: Verifies ownership, deletes related seat assignments/segments, deletes the booking, and redirects to **"/profile/bookings"**.
+
+
+## Second Iteration - Change Request Routes Update
+
+#### User Change Request Page Update
+
+- Updated the change request flow to use `/profile/bookings/change`.
+- The page loads current booking context including route, flight, segment, seat, departure, and arrival details.
+- Users can search for a requested flight by flight number.
+- Selecting a flight refreshes available requested seats for that flight.
+- Requests are inserted into `ChangeRequestTable` instead of directly modifying the booking.
+
+#### User Change Request Routes - Updated
+
+**GET "/profile/bookings/change"**: Requires `UserSession` and `bookingId`, verifies ownership, loads current booking context, searches flights if `flightQ` is present, and renders `change_request.peb`.
+
+**POST "/profile/bookings/change"**: Reads requested flight/seat/reason, validates ownership and seat-flight match, inserts a change request, and redirects back to bookings with a success or error message.
+
+
+## Second Iteration - Staff Notifications Status Route Update
+
+#### Staff Notifications Page Update
+
+- Updated staff notifications to use a status dropdown rather than a single complete action.
+- Staff can set request status to pending, approved, rejected, cancelled, or complete.
+- Request rows include user, booking, segment, current flight, requested flight, requested seat, reason, and timestamps.
+- Delete remains separate from status update.
+
+#### Staff Notifications Routes - Updated
+
+**GET "/staff/notifications"**: Requires `StaffSession`, loads staff details and change requests, supports request-id search with `q`, and renders `staff_notifications.peb`.
+
+**POST "/staff/notifications/status"**: Updates a change request status and redirects back to notifications.
+
+**POST "/staff/notifications/delete"**: Deletes a change request and redirects back to notifications.
+
+
+## Second Iteration - Accessibility and Large Font Support
+
+#### Accessibility Update
+
+- Added shared **Large Font** toggle support across customer and staff pages.
+- Font preference is stored in `localStorage` as `skyflow_large_font`.
+- Toggle text switches between **Large Font** and **Normal Font**.
+- Toggle state is exposed with `aria-pressed`.
+- Added `aria-label` attributes to buttons across Pebble templates.
+- Repeated actions include contextual labels such as booking reference, flight number, or request id.
+- Seat selection buttons use the actual seat code as their screen-reader label.
+
+#### Files Updated
+
+- `Large_Font.js`
+- shared page templates using `data-large-font-toggle`
+- customer booking templates
+- staff management templates
+- `seat_selection.peb`
