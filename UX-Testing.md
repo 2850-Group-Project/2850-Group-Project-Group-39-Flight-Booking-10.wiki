@@ -223,7 +223,7 @@ Based on the findings above, the following changes were made to the interface.
 
 | Area | Issue | Severity | Status |
 |---|---|---|---|
-| Support page | Use of “Complaints” terminology | Low | PENDING: renamed to “Help” |
-| Footer | Use of “Complaints” terminology | Low | PENDING: renamed to “Help” |
+| Support page | Use of “Complaints” terminology | Low | FIXED: renamed to “Help” |
+| Footer | Use of “Complaints” terminology | Low | FIXED: renamed to “Help” |
 
 Overall the usability test demonstrated that the support flow is functional and intuitive. The issue identified was minor and are PENDING to be implemented.
