@@ -719,3 +719,141 @@
 - customer booking templates
 - staff management templates
 - `seat_selection.peb`
+
+
+## Second Iteration - Screen Reader Accessibility / WAI-ARIA Compliance
+
+#### All Pebble Pages Accessibility Update
+
+- Added explicit accessible names for every visible interactive control across Pebble templates:
+  - buttons
+  - text inputs
+  - date inputs
+  - password inputs
+  - checkboxes
+  - selects
+  - textareas
+- Connected visible labels to controls using `for` / `id` where practical.
+- Added `aria-label` / `aria-labelledby` where generated repeated controls need unique names.
+- Added `role="alert"` for validation/error messages so screen readers announce failures immediately.
+- Added `role="status"` and `aria-live="polite"` for non-error state updates.
+- Marked placeholder/non-functional UI actions as disabled so screen reader users do not treat them as working actions.
+- Removed negative `letter-spacing` values across frontend CSS to improve readability, especially when large-font mode is enabled.
+- Improved the Large Font toggle so it behaves like an accessible toggle button with:
+  - `role="button"`
+  - `aria-pressed`
+  - dynamic `aria-label`
+  - keyboard support for Space
+
+#### Home / Landing Page Accessibility Update
+
+- Converted the passenger selector from a clickable `div` into a real `button`.
+- Added `aria-haspopup`, `aria-expanded`, `aria-controls`, and `aria-labelledby` to the passenger dropdown trigger.
+- Added live passenger count updates for adults, children, and infants.
+- Added combobox/listbox semantics to the origin and destination autocomplete fields:
+  - `role="combobox"`
+  - `aria-autocomplete="list"`
+  - `aria-expanded`
+  - `aria-controls`
+  - `aria-activedescendant`
+  - dropdown options use `role="option"` and `aria-selected`
+- Added `aria-pressed` to the trip type controls.
+- Fixed the airport swap action so it swaps both visible input values and hidden submitted values.
+
+#### Flight Search Accessibility Update
+
+- Added list semantics to outbound and return flight carousels.
+- Added accessible labels to each flight card describing flight number, route, departure time, and price.
+- Added `aria-pressed` to flight selection buttons so selected flight state can be announced.
+- Added live announcement support for the continue action becoming available.
+
+#### Passenger Details Accessibility Update
+
+- Added unique accessible names for generated adult, child, and infant passenger fields.
+- Each repeated passenger input now identifies both passenger type and passenger number, e.g. “Adult 1 first name”.
+- Travel document fields now expose unique labels for document type, document number, issuing country, and expiry date.
+
+#### Seat Selection Page Accessibility Update
+
+- Added a screen-reader-only instruction explaining how seat selection works.
+- Added `role="group"` and `aria-describedby` to the seat map.
+- Every seat button now has an accessible label containing the corresponding seat code, position, and status.
+  - Example: `Seat 12A, window, available`
+  - Selected seats update to: `Seat 12A, window, selected`
+- Occupied seats remain disabled and expose their occupied state.
+- Added `aria-pressed` to selectable seat buttons.
+- Added keyboard support so seat buttons can be selected with Enter or Space.
+- Added live updates for:
+  - current passenger being assigned
+  - selected seat count
+  - selected seat list
+  - continue button availability
+- Continue button now updates `aria-disabled` when all passengers have assigned seats.
+
+#### Payment Page Accessibility Update
+
+- Connected card number, expiry, and CVV labels to their inputs.
+- Added payment autocomplete hints for card fields.
+- Added `aria-pressed` and dynamic `aria-label` to the Use Points button.
+- Added live updates for total price and points discount changes.
+
+#### My Bookings Accessibility Update
+
+- Connected booking filter labels to status and booking ID controls.
+- Added accessible empty-state status messaging.
+- Updated cancel/delete confirmation popups to proper modal dialogs:
+  - `role="dialog"`
+  - `aria-modal="true"`
+  - `aria-labelledby`
+  - `aria-describedby`
+  - focus moves into the modal when opened
+  - focus returns to the triggering control when closed
+  - Escape closes open modals
+- Fixed the delete modal JavaScript selector bug.
+
+#### Staff Pages Accessibility Update
+
+- Added accessible names to staff booking, flight, notification, and search controls.
+- Added `role="alert"` / `role="status"` to staff error and success messages.
+- Added `aria-current="page"` to active staff navigation where applicable.
+- Disabled placeholder staff navigation links that do not currently route to implemented pages.
+- Added hidden labels for compact staff search inputs where visible layout space is limited.
+
+#### Screen Reader Verification Notes
+
+- Static accessibility check confirms every visible `input`, `select`, `textarea`, and `button` has an explicit accessible name.
+- Seat selection has special handling so each seat button announces the corresponding seat code.
+- Dynamic UI states now expose screen-reader-friendly announcements instead of relying only on visual changes.
+
+## Second Iteration - App Side Bug Fixes From Test Failures
+
+#### Change Summary
+
+- Fixed unknown routes returning HTTP 200 instead of HTTP 404.
+- Fixed complaint submission crashing when `createdAt` was missing.
+- Fixed protected booking/passenger/seat/payment flows continuing execution after redirect.
+- Fixed unauthenticated or missing-session booking routes so they stop immediately after redirect.
+- Fixed payment route ordering so missing booking session redirects to `/home` as expected by tests.
+- Fixed seat selection route behaviour when booking session or outbound flight data is missing.
+
+#### Backend Route Behaviour Updates
+
+**Unknown routes**: Now return `404 Not Found` with `404.peb` instead of rendering the 404 page with status 200.
+
+**Protected user routes**: `AuthService.requireUser(call)` now returns `null` after redirecting to `/login`, so route handlers stop immediately and do not continue into protected logic.
+
+**Protected booking routes**: `AuthService.requireBooking(call)` now returns `null` after redirecting to `/home`, so route handlers stop immediately when booking session state is missing.
+
+**POST "/complaints/submit"**: Complaint creation now uses the complaint table access helper so required fields such as `createdAt` are populated consistently.
+
+**GET/POST "/flights/seats"**:
+- If the user is unauthenticated, redirects to `/login`.
+- If booking session is missing, redirects to `/home`.
+- If outbound flight is missing, redirects to `/flights/search`.
+- Route execution stops after each redirect.
+
+**GET/POST "/payment"**:
+- Checks booking session first.
+- If booking session is missing, redirects to `/home`.
+- If user session is missing, redirects to `/login`.
+- Route execution stops after each redirect.
