@@ -52,7 +52,7 @@
 
 ## 5. Next Meeting
 
-5 May
+Date: 5 May 2026
 
 **Focus:**
 - Discuss progress, poster contents, final repository submission
