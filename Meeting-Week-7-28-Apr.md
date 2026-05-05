@@ -19,7 +19,6 @@
 ## 2. Progress Review & Key Decisions
 
 ### User-Side Flow Progress
-- We reviewed progress achieved over Easter break
 - We discussed extension tasks and agreed that with the amount of time left and remaining work, the only feasible extension task we could complete was the one involving membership points
 - Flagged issue with flight search functionality, and it needing to make suggestions and autocomplete
 - We flagged our issues with accessibility, and agreed to implement font size change, screen reader, keyboard only navigation, and high contrast
