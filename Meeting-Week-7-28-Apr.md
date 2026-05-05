@@ -52,7 +52,7 @@
 
 ## 5. Next Meeting
 
-TBC
+5 May
 
 **Focus:**
 - Discuss progress, poster contents, final repository submission
