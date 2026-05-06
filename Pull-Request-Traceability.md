@@ -108,4 +108,3 @@ story:US20-tests-docs-traceability
 This links tests, CI, documentation, detekt, ktlint, and traceability work to a dedicated user story.
 
 This satisfies the requirement that our testing and documentation work is connected to user stories and pull requests.
-```
