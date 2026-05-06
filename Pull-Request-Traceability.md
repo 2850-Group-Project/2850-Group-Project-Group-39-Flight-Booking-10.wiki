@@ -1,4 +1,3 @@
-```md
 # Pull Request and User Story Traceability
 
 This page documents how our user stories are linked to pull requests.
