@@ -107,3 +107,181 @@ So that I can understand how my points are earned and spent.
 - User can view list of points transactions.
 - Each transaction show points earned/spent and a description linked to a booking.
 - Points earned are distinguished from points spent. 
+
+## US9 - User Registration and Login
+
+As a user,  
+I want to create an account and log in securely,  
+So that my bookings and profile information are linked to me.
+
+### Acceptance Criteria
+
+- User can register with email, password, first name, and last name.
+- Password is stored as a hash, not plain text.
+- User can log in with valid credentials.
+- Invalid login details show an error message.
+- Logged-in users have access to booking and profile pages.
+
+
+## US10 - Select Seats
+
+As a user,  
+I want to choose seats for each passenger,  
+So that I can control where passengers sit on the flight.
+
+### Acceptance Criteria
+
+- Seat map displays available and unavailable seats.
+- User can select one seat per passenger.
+- Already assigned seats cannot be selected.
+- Seat selection is saved before payment.
+- Return flights support separate seat selection.
+
+
+## US11 - Booking Confirmation
+
+As a user,  
+I want to see a confirmation page after payment,  
+So that I know my booking has been completed successfully.
+
+### Acceptance Criteria
+
+- Confirmation page displays booking reference.
+- Confirmation page displays flight, passenger, and payment summary.
+- Booking status is updated to confirmed.
+- Loyalty points earned are shown after payment.
+
+
+## US12 - Submit and Track Complaints
+
+As a user,  
+I want to submit complaints and view staff responses,  
+So that I can receive support after making a booking.
+
+### Acceptance Criteria
+
+- User can submit a complaint with a type and message.
+- Complaint is stored with open status.
+- User can view previous complaints.
+- Staff responses are visible to the user.
+- Unread responses are counted or marked clearly.
+
+
+## US13 - Staff Authentication
+
+As a staff member,  
+I want to register and log in through staff-only pages,  
+So that I can access administrative features securely.
+
+### Acceptance Criteria
+
+- Staff can register with email, password, name, and role.
+- Staff passwords are hashed.
+- Staff login uses a separate staff session.
+- Non-staff users cannot access staff pages.
+- Invalid staff credentials show an error message.
+
+
+## US14 - Manage Flights
+
+As a staff member,  
+I want to create, update, and delete flights,  
+So that flight information remains accurate.
+
+### Acceptance Criteria
+
+- Staff can view existing flights.
+- Staff can create a flight with route, times, status, and capacity.
+- Staff can edit flight details.
+- Staff can delete a flight.
+- Invalid flight data is rejected.
+
+
+## US15 - Manage Bookings
+
+As a staff member,  
+I want to search, create, and update bookings,  
+So that I can support customers with booking changes.
+
+### Acceptance Criteria
+
+- Staff can view bookings in the staff booking page.
+- Staff can search or filter bookings.
+- Staff can create a booking for a passenger.
+- Staff can update booking status, flight segment, or seat assignment.
+- Seat availability updates when assignments change.
+
+
+## US16 - Respond to Customer Inquiries
+
+As a staff member,  
+I want to respond to customer complaints,  
+So that customer issues can be handled inside the system.
+
+### Acceptance Criteria
+
+- Staff can view submitted complaints.
+- Staff can send a response to a complaint.
+- Staff can update complaint status.
+- Staff can delete inappropriate or duplicate responses.
+- User can see staff responses from their profile complaints page.
+
+
+## US17 - Accessibility Support
+
+As a user with accessibility needs,  
+I want the application to be readable and usable with accessible controls,  
+So that I can complete bookings without unnecessary barriers.
+
+### Acceptance Criteria
+
+- Important form fields have visible labels.
+- Interactive elements can be reached with keyboard navigation.
+- Focus state is visible on links, buttons, and form controls.
+- Text contrast is readable.
+- Large-font or readability support is available where implemented.
+- Error messages are clear and placed near the relevant form.
+
+
+## US18 - Staff Notifications
+
+As a staff member,  
+I want to view and manage notifications,  
+So that I can keep track of operational updates.
+
+### Acceptance Criteria
+
+- Staff can view notifications.
+- Staff can update notification status.
+- Staff can delete notifications.
+- Notification changes persist in the database.
+
+
+## US19 - Booking Change Requests
+
+As a user,  
+I want to request a change to an existing booking,  
+So that I can ask for a different flight or seat without cancelling the booking.
+
+### Acceptance Criteria
+
+- User can open a change request from their booking page.
+- Request records current booking and requested change details.
+- Request has a pending status when submitted.
+- Staff can review related booking information.
+- Request status can be updated later.
+
+
+## US20 - Tests and Documentation Traceability
+
+As a developer,  
+I want tests and documentation to be linked to user stories and pull requests,  
+So that project quality work is easy to verify.
+
+### Acceptance Criteria
+
+- Route and flow tests cover main user and staff journeys.
+- Documentation explains how tests are organised.
+- Pull requests are labelled with related user story labels.
+- A traceability table links user stories to PR labels or PR numbers.
+- CI quality checks are documented.
