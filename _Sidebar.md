@@ -36,3 +36,4 @@
 
 ## Retrospectives
 - [Sprint 1 Retro](Sprint-1-Retrospective)
+- [Sprint 2 Retro](Sprint-2-Retrospective)
