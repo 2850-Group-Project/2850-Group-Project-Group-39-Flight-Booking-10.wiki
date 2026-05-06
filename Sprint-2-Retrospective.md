@@ -2,7 +2,7 @@
 
 ## Sprint Duration
 
-3 March - 16 March
+3 March - 26 March
 
 ## Sprint Goal
 
