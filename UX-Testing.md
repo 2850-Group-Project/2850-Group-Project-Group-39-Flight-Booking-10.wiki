@@ -226,4 +226,38 @@ Based on the findings above, the following changes were made to the interface.
 | Support page | Use of “Complaints” terminology | Low | FIXED: renamed to “Help” |
 | Footer | Use of “Complaints” terminology | Low | FIXED: renamed to “Help” |
 
-Overall the usability test demonstrated that the support flow is functional and intuitive. The issue identified was minor and are PENDING to be implemented.
+Overall the usability test demonstrated that the support flow is functional and intuitive. The terminology issue identified was minor and has been fixed across the support page and footer.
+
+## UX and Accessibility Validation Summary
+
+This section summarises how usability findings, persona needs, and accessibility checks influenced the final interface. The aim was not only to make the system functional, but to make common booking and staff workflows clear, readable, and usable for different types of users.
+
+### Design Change Traceability
+
+| Evidence Source | Persona / User Need | Issue Found | Design Change Made | Outcome |
+|---|---|---|---|---|
+| End-to-end booking UX test | Teacher Traveller, First-Time Flyer | Seat reset controls were not visible once the user scrolled down the seat map. | Made the seat assignment panel sticky so selected seats and reset controls remain visible. | Reduced confusion during seat selection and made group seat assignment easier to manage. |
+| End-to-end booking UX test | Business Traveller, Last-Minute Booker | My Bookings cards used booking reference as the main title, which was not meaningful when scanning quickly. | Changed booking cards to use the route as the primary title and moved the booking reference into secondary details. | Users can identify bookings faster without cross-checking reference numbers. |
+| End-to-end booking UX test | First-Time Flyer | Cancelled bookings were not visually clear enough when multiple passengers or segments were involved. | Updated cancelled booking cards so the cancelled state is shown clearly across the relevant booking details. | Reduced uncertainty after cancellation and made the booking state easier to understand. |
+| Support flow UX test | First-Time Flyer | The word “Complaints” felt too formal and negative for users seeking help. | Renamed customer-facing wording from “Complaints” to “Help” where appropriate. | The support route feels more approachable and better matches the user’s intent. |
+| Support flow UX test | First-Time Flyer | Footer wording repeated the same terminology issue. | Updated footer wording to match the Help/support terminology. | Improved consistency across navigation and support entry points. |
+
+### Accessibility Validation
+
+Accessibility was checked through a manual review of key passenger and staff journeys, supported by static inspection of templates and interface controls. The checks focused on issues likely to affect users completing the main booking and support tasks.
+
+| Area Checked | What Was Checked | Evidence / Implementation | Result |
+|---|---|---|---|
+| Form labels and accessible names | Inputs, selects, buttons, repeated controls, and generated passenger fields were checked for visible labels or `aria-label` values. | Passenger details, payment, staff bookings, staff flights, staff notifications, and seat selection controls include contextual labels. | Passed manual/static review. |
+| Keyboard access | Core controls such as flight selection, seat selection, booking filters, modal actions, and staff form controls were checked for keyboard reachability. | Buttons and form controls use native interactive elements where possible; disabled placeholder links are removed from tab order using `tabindex="-1"`. | Passed manual review for main journeys. |
+| Focus visibility | Inputs and important controls were checked for visible focus styling. | CSS includes focus states across user and staff forms, including booking, payment, registration, staff pages, and change request pages. | Passed manual review. |
+| Screen-reader support | Dynamic states such as selected seats, selected flights, point redemption, errors, and status messages were checked for ARIA support. | Seat buttons use dynamic `aria-label` and `aria-pressed`; live regions are used for seat assignment, character count, payment total, and status/error messages. | Passed manual/static review. |
+| Large text support | Readability support was checked across shared passenger and staff pages. | The Large Font toggle stores the preference in `localStorage` and updates toggle `aria-pressed` / `aria-label` state. | Implemented. |
+| Modal behaviour | Destructive booking and staff actions were checked for clearer confirmation and accessible dialog structure. | Cancellation/delete modals use dialog roles, labels, descriptions, and focus handling where implemented. | Implemented for key destructive actions. |
+| Error and status messages | Error feedback and status updates were checked for visibility and screen-reader announcement where relevant. | Several templates use `role="alert"`, `role="status"`, or `aria-live="polite"` for validation and state changes. | Implemented in key flows. |
+
+### Remaining Accessibility Limitations
+
+The accessibility review focused on the main assessed user journeys rather than a full formal WCAG audit. Automated tools such as axe or WAVE were not used across every page, so there may still be minor contrast, heading-order, or ARIA issues outside the main booking, profile, support, and staff workflows.
+
+However, the final interface includes deliberate accessibility improvements across the core journeys: readable controls, contextual labels, visible focus states, keyboard-friendly interactions, large-font support, and clearer status feedback.
