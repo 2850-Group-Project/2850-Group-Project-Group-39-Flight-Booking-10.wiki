@@ -168,6 +168,7 @@ The CI workflow runs:
 ```bash
 ./gradlew ktlintCheck
 ./gradlew detekt
+./gradlew test
 ```
 
 These checks help ensure that code merged into `main` follows formatting and maintainability rules.
