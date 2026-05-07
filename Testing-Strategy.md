@@ -169,7 +169,7 @@ The CI workflow runs:
 ./gradlew ktlintCheck
 ./gradlew detekt
 ./gradlew test
-run: npm run a11y:axe
+npm run a11y:axe
 ```
 
 These checks help ensure that code merged into `main` follows formatting and maintainability rules.
