@@ -1,5 +1,35 @@
 # User Stories
 
+## User Story Prioritisation and Test Traceability
+
+The table below records how user stories were prioritised, estimated, implemented, and linked to testing evidence. Priorities were updated as the project developed: core booking and authentication work was treated as highest priority first, while staff workflows, accessibility, loyalty points, and documentation/CI were added as the system matured.
+
+| User Story | Priority | Estimate | Rationale | Status | Main Test Evidence |
+|---|---|---:|---|---|---|
+| US1 - Search Flights | Must | 5 | Core entry point for the booking journey. Without flight search, users cannot begin a booking. | Complete | `FlightRoutesTest`, `PagesRoutesTest` |
+| US2 - Validate Search Inputs | Must | 3 | Prevents invalid searches and reduces crashes or confusing user journeys. | Complete | `FlightRoutesTest`, `PagesRoutesTest` |
+| US3 - Select Flight | Must | 5 | Required to move from search results into the booking flow. | Complete | `FlightRoutesTest`, `BookingRoutesTest` |
+| US4 - Enter Passenger Details | Must | 5 | Passenger information is required before seats, payment, and booking confirmation. | Complete | `BookingRoutesTest` |
+| US5 - Simulated Payment | Must | 5 | Completes the core booking workflow and stores payment state. | Complete | `PaymentRoutesTest`, `ConfirmationRoutesTest` |
+| US6 - View Booking | Must | 5 | Lets users verify completed bookings and supports post-booking management. | Complete | `PagesRoutesTest` |
+| US7 - Modify or Cancel Booking | Should | 8 | Extends the core booking system and supports realistic customer needs. | Complete | `PagesRoutesTest`, `ChangeRequestRoutesTest` |
+| US8 - View Loyalty Points | Could | 5 | Additional feature linked to user retention and reward behaviour. | Complete | `PaymentRoutesTest`, `PagesRoutesTest` |
+| US9 - User Registration and Login | Must | 5 | Required for account-based bookings, protected pages, and user-specific data. | Complete | `AuthRoutesTest`, `ApplicationTest` |
+| US10 - Select Seats | Should | 8 | Optional enhancement from the specification, important for group bookings and UX. | Complete | `SeatSelectionRoutesTest` |
+| US11 - Booking Confirmation | Must | 3 | Gives users confidence that payment and booking were completed successfully. | Complete | `ConfirmationRoutesTest` |
+| US12 - Submit and Track Complaints | Should | 5 | Supports the user interaction system and customer support workflow. | Complete | `ComplaintsRoutesTest` |
+| US13 - Staff Authentication | Must | 5 | Separates staff-only management tools from passenger-facing routes. | Complete | `StaffAuthRoutesTest` |
+| US14 - Manage Flights | Must | 8 | Required for staff to maintain flight availability, changes, and cancellations. | Complete | `StaffFlightsRoutesTest`, `StaffDashboardRoutesTest` |
+| US15 - Manage Bookings | Must | 8 | Required for staff to support passengers and manage reservation changes. | Complete | `StaffBookingsRoutesTest` |
+| US16 - Respond to Customer Inquiries | Should | 5 | Completes the complaint/support workflow by allowing staff responses. | Complete | `ComplaintsRoutesTest` |
+| US17 - Accessibility Support | Should | 5 | Supports inclusive design and improves usability for users with accessibility needs. | Complete | Template/static checks, route tests, UX testing notes |
+| US18 - Staff Notifications | Should | 5 | Helps staff track operational requests and booking change updates. | Complete | `StaffNotificationsRoutesTest` |
+| US19 - Booking Change Requests | Should | 8 | Provides a safer alternative to users directly editing bookings. | Complete | `ChangeRequestRoutesTest`, `StaffNotificationsRoutesTest` |
+| US20 - Tests and Documentation Traceability | Must | 3 | Supports quality management, CI evidence, and assessment traceability. | Complete | `ktlintCheck`, `detekt`, `test`, `Pull-Request-Traceability` |
+
+Pull request evidence for each user story is maintained separately on the [Pull Request Traceability](Pull-Request-Traceability) page. That page links each story ID to the corresponding GitHub labels and filtered pull request views, while this table records priority, estimate, rationale, implementation status, and main testing evidence.
+
+
 ## US1 - Search Flights
 
 As a user,  
