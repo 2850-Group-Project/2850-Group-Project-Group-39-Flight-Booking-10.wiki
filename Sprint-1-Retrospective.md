@@ -36,11 +36,11 @@ Enable users to search for flights by departure airport, destination airport, tr
 
 | Action | Owner | Status |
 |---|---|---|
-| Keep flight search user stories updated | Team | Completed |
-| Improve validation documentation | Team | Completed |
-| Add clearer testing notes for search functionality | Team | Completed |
-| Start linking pull requests to user stories using labels | Team | Carried into Sprint 2 |
-| Continue building the booking flow on top of search | Team | Carried into Sprint 2 |
+| Keep flight search user stories updated | Weiming | Completed |
+| Improve validation documentation | Patrick | Completed |
+| Add clearer testing notes for search functionality | Dima | Completed |
+| Start linking pull requests to user stories using labels | Weiming | Carried into Sprint 2 |
+| Continue building the booking flow on top of search | Ephraim | Carried into Sprint 2 |
 
 ## Sprint 1 Outcome
 
