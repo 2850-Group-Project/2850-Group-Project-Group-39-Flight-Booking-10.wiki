@@ -37,12 +37,12 @@ Allow users to complete a full booking process including selecting a flight, ent
 
 | Action | Owner | Status |
 |---|---|---|
-| Improve booking flow validation | Team | Completed |
-| Add integration tests for the booking process | Team | In progress |
-| Document how user stories link to pull requests | Team | In progress |
-| Add labels to pull requests for feature areas and user stories | Team | In progress |
-| Continue improving testing strategy documentation | Team | In progress |
-| Use end-to-end flow checks before merging booking-related changes | Team | Ongoing |
+| Improve booking flow validation | Patrick | Completed |
+| Add integration tests for the booking process | Dima | In progress |
+| Document how user stories link to pull requests | Weiming | In progress |
+| Add labels to pull requests for feature areas and user stories | Ephraim | In progress |
+| Continue improving testing strategy documentation | Dima | In progress |
+| Use end-to-end flow checks before merging booking-related changes | Patrick | Ongoing |
 
 ## Sprint 2 Outcome
 
