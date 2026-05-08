@@ -1,4 +1,10 @@
-<img alt="Untitled(1)" src="https://github.com/user-attachments/assets/90e2b5d6-2aa1-4253-9c17-8fcf490e2437" />
+# Current DB Design
+
+<img alt="current DB" src="https://github.com/user-attachments/assets/30a587ba-f9e0-4691-a7a2-1a2b4a62bc15" />
+
+## Initial DB Design 
+
+<img alt="initial DB" src="https://github.com/user-attachments/assets/90e2b5d6-2aa1-4253-9c17-8fcf490e2437" />
 
 ## Info - Querying the DB
 
