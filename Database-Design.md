@@ -145,6 +145,7 @@
 | `description` | text | |
 | `created_at` | timestamp | DEFAULT `now()` |
 | `updated_at` | timestamp | DEFAULT `now()` |
+| `colour` | varchar | DEFAULT `#6366f1` |
 
 ---
 
@@ -247,6 +248,43 @@
 
 ---
 
+### `complaint_response`
+| Column | Type | Constraints |
+|---|---|---|
+| `response_id` | integer | PRIMARY KEY |
+| `complaint_id` | integer | NOT NULL, FK → `complaint.complaint_id` |
+| `staff_id` | integer | NOT NULL, FK → `staff.staff_id` |
+| `message` | text | NOT NULL |
+| `created_at` | timestamp | DEFAULT `now()` |
+| `viewed` | integer | DEFAULT `0` |
+
+---
+
+### `user_points`
+| Column | Type | Constraints |
+|---|---|---|
+| `user_points_id` | integer | PRIMARY KEY |
+| `user_id` | integer | UNIQUE, FK → `user.user_id` |
+| `membership_status` | varchar | DEFAULT `Bronze` |
+| `balance` | integer | NOT NULL, DEFAULT `0` |
+| `total_points_earned` | integer | DEFAULT `0` |
+
+---
+
+### `points_transaction`
+| Column | Type | Constraints |
+|---|---|---|
+| `points_transaction_id` | integer | PRIMARY KEY |
+| `user_id` | integer | FK → `user.user_id` |
+| `booking_id` | integer | FK → `booking.booking_id` |
+| `type` | varchar | NOT NULL — `earn`, `redeem`, `expire`, `adjust` |
+| `points` | integer | NOT NULL — positive = earned, negative = redeemed |
+| `balance_after` | integer | NOT NULL |
+| `description` | varchar | |
+| `created_at` | varchar | NOT NULL |
+
+---
+
 ## Relationships
 
 ```
@@ -281,6 +319,15 @@ change_request.booking_segment_id → booking_segment.booking_segment_id
 change_request.current_flight_id  → flight.flight_id
 change_request.requested_flight_id→ flight.flight_id
 change_request.requested_seat_id  → seat.seat_id
+
+complaint_response.complaint_id → complaint.complaint_id
+complaint_response.staff_id     → staff.staff_id
+
+user_points.user_id             → user.user_id
+
+points_transaction.user_id      → user.user_id
+points_transaction.booking_id   → booking.booking_id
+
 ```
 
 ---
