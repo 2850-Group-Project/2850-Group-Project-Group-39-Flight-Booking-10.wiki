@@ -1,5 +1,8 @@
 # Flight Booking System Wiki
 
+## Demo notes
+- [Demo](Demo)
+
 ## Meeting notes
 - [Week 1 – 16 Feb](Meeting-Week-1-16-Feb)
 - [Week 2 – 23 Feb](Meeting-Week-2-23-Feb)
