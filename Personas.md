@@ -142,7 +142,7 @@
 
 **Name:** Richard Johnson  
 **Age:** 29  
-**Occupation:** Gate Operator  
+**Occupation:** Customer Service
 
 ### Goals
 
