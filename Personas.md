@@ -136,9 +136,9 @@
 
 ---
 
-## Persona 5: Gate Staff
+## Persona 5: Customer Service
 
-**Description:** Rubarb is a newer airport gate worker who needs to help passengers quickly. He regularly checks passenger bookings, flight details, seat information, and status updates while people are moving through the gate. He is not very confident with complex technology and prefers a simple, direct interface.
+**Description:** Rubarb is a newer airport customer service who needs to help passengers quickly. He regularly checks passenger bookings, flight details, seat information, and status updates while people are moving through the gate. He is not very confident with complex technology and prefers a simple, direct interface.
 
 **Name:** Richard Johnson  
 **Age:** 29  
