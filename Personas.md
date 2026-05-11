@@ -73,7 +73,7 @@
 
 **Description:** Bingus is a spontaneous traveller who books within 24-48 hours of departure. He needs fast search results, simple checkout, and instant confirmation. Seat selection is not his priority, but he still needs the booking flow to be quick and reliable.
 
-**Name:** Bingus Montgomery  
+**Name:** Garry Jackson 
 **Age:** 27  
 **Occupation:** Backpacker  
 
@@ -140,7 +140,7 @@
 
 **Description:** Rubarb is a newer airport gate worker who needs to help passengers quickly. He regularly checks passenger bookings, flight details, seat information, and status updates while people are moving through the gate. He is not very confident with complex technology and prefers a simple, direct interface.
 
-**Name:** Rubarb Johnson  
+**Name:** Richard Johnson  
 **Age:** 29  
 **Occupation:** Gate Operator  
 
@@ -172,7 +172,7 @@
 
 **Description:** Olga is an international student travelling between home and university. She is an anxious flyer who books online and frequently checks her flight and booking details before travelling. She wants reliable access to information, clear confirmation, readable pages, and an easy way to contact support if something goes wrong.
 
-**Name:** Olga Grit Fungal  
+**Name:** Olga Saharova 
 **Age:** 19  
 **Occupation:** Student  
 
